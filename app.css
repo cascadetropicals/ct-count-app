@@ -69,6 +69,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--green)}
 .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;color:var(--ink-2);white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--spruce);border-color:var(--spruce);color:var(--on-spruce)}
 .badge{min-width:26px;text-align:center;border-radius:99px;padding:3px 8px;font-size:13px;line-height:1.2;font-weight:700;background:var(--red-tint);color:var(--red)}
+.badge.na{background:var(--line-2);color:var(--ink-3)}
 .badge.ok{background:var(--green-tint);color:var(--green)}
 .tools{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin:8px 0}.tools label{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink-2)}
 /* lists */
@@ -86,7 +87,7 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--green)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .stats div{padding:14px;color:var(--ink-2);font-size:14px}.stats div+div{border-left:1px solid var(--line-2)}
 .stats b{display:block;font:800 clamp(20px,5vw,30px)/1.1 var(--display);color:var(--ink)}
-.empty{padding:34px 20px;text-align:center;color:var(--ink-3)}.empty svg{width:34px;height:34px;color:var(--green);display:block;margin:0 auto 6px}
+.empty{padding:34px 20px;text-align:center;color:var(--ink-3)}.empty b{display:block;color:var(--ink-2);font-size:18px;margin-bottom:4px}.empty svg{width:34px;height:34px;color:var(--green);display:block;margin:0 auto 6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}.box b{font-size:17px}
 .box .btn{position:relative}.box input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -99,3 +100,5 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 dialog{border:0;border-radius:20px;background:var(--paper);color:var(--ink);width:min(520px,94vw);padding:20px}
 dialog::backdrop{background:rgba(10,20,15,.5)}dialog h2{margin:0 0 6px;font:700 20px/1.2 var(--display)}dialog p{margin:0 0 12px;color:var(--ink-2)}
 dialog .qty{font:800 30px/1.1 var(--display);color:var(--ink)}dialog .mute{margin:0 0 12px}dialog .tools{margin:14px 0 0}dialog .tools .btn{flex:1 1 auto}
+
+.namestep input{width:100%;margin-top:4px}

@@ -160,4 +160,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newname')setWho(e.target.value)});
 addEventListener('online',flush);
 setInterval(()=>{if(LIVE&&S.ready&&!document.hidden&&!S.files.a&&!S.files.b){flush();load()}},30000);
+if(LIVE)render(); // show the card at once, not a blank page
 load();flush();

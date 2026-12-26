@@ -1,24 +1,24 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US');
-const T={en:{score:'Scorecard',saved:'Saved',saving:'Saving…',offline:'Offline, will retry',noinv:'No inventory imported for this count yet.',impOff:'Import is switched off until it is checked against the sheet. Import in the sheet, then refresh here.',impAsk:'This replaces the BEFORE and AFTER inventory in the sheet. Continue?',yes:'Yes, import',noteT:'End of day notes',challenge:'Problem during the count',idreq:'Plant needs ID',setup:'Item needs setup',add:'Add note',signin:'Sign in with Google',pickName:'Tap your name',refresh:'Refresh',out:'Sign out',noconn:'No connection. Try again.',h_date:'Count date',h_before:'Units before',h_after:'Units after',h_lines:'Items counted',h_hours:'Hours',h_people:'People',h_sec:'Seconds per unit',today:'Today',audits:'Audits',imp:'Import',more:'More',count:'Count of',demo:'Demo with made-up plants. Nothing is saved.',
-huddle:'Morning huddle',huddleS:'Announcements, last week, who counts what',before:'Import BEFORE inventory',beforeS:'Export from the ERP before counting',a1:'Check inactive items with stock',countS:'Count in the ERP on the tablets',countT:'Count the plants',after:'Import AFTER inventory',afterS:'Export from the ERP when counting is done',clear:'Clear the audits',close:'End of day',closeS:'Feedback, ID requests, clean up, lock doors',
+const T={en:{open_:'Open',tag:'Count day for the Cascade Tropicals team',whoW:'Who is working?',switchU:'Switch user',langN:'Español',loading:'Loading…',t_today:'Checklist',t_audits:'Differences',t_imp:'Upload',t_score:'Scorecard',t_more:'Notes',score:'Scorecard',saved:'Saved',saving:'Saving…',offline:'Offline, will retry',noinv:'No inventory uploaded for this count yet.',impOff:'Upload is not switched on yet. Keep pasting into the sheet, then tap refresh here.',impAsk:'This replaces the BEFORE and AFTER inventory in the sheet. Continue?',yes:'Yes, upload',noteT:'End of day notes',challenge:'Problem during the count',idreq:'Plant needs ID',setup:'Item needs setup',add:'Add note',signin:'Sign in with Google',pickName:'Tap your name',refresh:'Refresh',out:'Sign out',noconn:'No connection. Try again.',h_date:'Count date',h_before:'Units before',h_after:'Units after',h_lines:'Items counted',h_hours:'Hours',h_people:'People',h_sec:'Seconds per unit',today:'Today',audits:'Audits',imp:'Import',more:'More',count:'Count of',demo:'Demo with made-up plants. Nothing is saved.',
+huddle:'Morning huddle',huddleS:'Announcements, last week, who counts what',before:'Upload BEFORE inventory',beforeS:'Export from the ERP before counting',a1:'Check inactive items with stock',countS:'Count in the ERP on the tablets',countT:'Count the plants',after:'Upload AFTER inventory',afterS:'Export from the ERP when counting is done',clear:'Clear the differences',close:'End of day',closeS:'Feedback, ID requests, clean up, lock doors',
 units:'Units',b:'Before',a:'After',change:'Change',open:'Open',done:'Done',all:'All',left:'to check',
 inactive:'Inactive with stock',notcounted:'Not counted',big:'Big differences',noloc:'No location',locked:'Locked items',top20:'Top changes (20+)',zeroed:'Zeroed out',
 needs:'Needs the ERP items list. Connected in the next step.',empty:'Nothing here. This one is clear.',who:'Who are you?',pick:'Choose your name first.',
 ok:'Recounted, it is right',fixed:'Fixed in the ERP',undo:'Open again',note:'Note (optional)',cancel:'Cancel',countedBy:'Last changed by',
 dollars:'Cost $',units2:'Units',limit:'Limit',zeros:'Include items that went to or from 0',size:'Size',allSizes:'All sizes',
-choose:'Choose file',loadB:'BEFORE file',loadA:'AFTER file',rows:'items read',latest:'latest change',miss:'This file is missing columns: ',same:'Both files are identical. Did you pick the same file twice?',order:'The AFTER file is older than the BEFORE file. Check you did not swap them.',use:'Run audits on these files',need:'Load both files. Excel or CSV export from the ERP.',
+choose:'Choose file',loadB:'BEFORE file',loadA:'AFTER file',rows:'items read',latest:'latest change',miss:'This file is missing columns: ',same:'Both files are identical. Did you pick the same file twice?',order:'The AFTER file is older than the BEFORE file. Check you did not swap them.',use:'Upload both files',need:'Load both files. Excel or CSV export from the ERP.',
 info:'What is on this list',showing:'Showing',of:'of',next:'Coming next',nextS:'Scorecard, calendar and team, labor hours, hardgoods, feedback with photos.',
 r:{inactive:'Items marked inactive in the ERP that still have stock. Goal: 0.',notcounted:'Plants with stock that nobody changed on the count date. Hardgoods are left out. Goal: 0.',big:'Changed on the count date, with a change at or above your limit. Cost = units changed x ALC30. Hardgoods are left out.',noloc:'Plants with stock and no location. Goal: 0.',locked:'Items with Locked Status = Yes in the AFTER file. Goal: 0.',top20:'The 20 largest unit changes, showing only 20 or more. Sale plant msalpla is left out.',zeroed:'Had stock before, 0 after.'}},
-es:{score:'Scorecard',saved:'Guardado',saving:'Guardando…',offline:'Sin conexión, se reintentará',noinv:'Todavía no hay inventario importado para este conteo.',impOff:'La importación está apagada hasta compararla con la hoja. Importa en la hoja y después actualiza aquí.',impAsk:'Esto reemplaza el inventario de ANTES y DESPUÉS en la hoja. ¿Continuar?',yes:'Sí, importar',noteT:'Notas del final del día',challenge:'Problema durante el conteo',idreq:'Planta por identificar',setup:'Artículo por dar de alta',add:'Agregar nota',signin:'Entrar con Google',pickName:'Toca tu nombre',refresh:'Actualizar',out:'Cerrar sesión',noconn:'Sin conexión. Intenta otra vez.',h_date:'Fecha del conteo',h_before:'Unidades antes',h_after:'Unidades después',h_lines:'Artículos contados',h_hours:'Horas',h_people:'Personas',h_sec:'Segundos por unidad',today:'Hoy',audits:'Auditorías',imp:'Importar',more:'Más',count:'Conteo del',demo:'Demostración con plantas inventadas. No se guarda nada.',
-huddle:'Junta de la mañana',huddleS:'Anuncios, la semana pasada, quién cuenta qué',before:'Importar inventario de ANTES',beforeS:'Exportar del ERP antes de contar',a1:'Revisar artículos inactivos con existencia',countS:'Contar en el ERP con las tabletas',countT:'Contar las plantas',after:'Importar inventario de DESPUÉS',afterS:'Exportar del ERP al terminar de contar',clear:'Resolver las auditorías',close:'Fin del día',closeS:'Comentarios, plantas por identificar, limpiar, cerrar puertas',
+es:{open_:'Abrir',tag:'Día de conteo del equipo de Cascade Tropicals',whoW:'¿Quién está trabajando?',switchU:'Cambiar de usuario',langN:'English',loading:'Cargando…',t_today:'Lista del día',t_audits:'Diferencias',t_imp:'Subir',t_score:'Resultados',t_more:'Notas',score:'Scorecard',saved:'Guardado',saving:'Guardando…',offline:'Sin conexión, se reintentará',noinv:'Todavía no hay inventario subido para este conteo.',impOff:'Subir archivos todavía no está activado. Sigue pegando en la hoja y después toca actualizar aquí.',impAsk:'Esto reemplaza el inventario de ANTES y DESPUÉS en la hoja. ¿Continuar?',yes:'Sí, subir',noteT:'Notas del final del día',challenge:'Problema durante el conteo',idreq:'Planta por identificar',setup:'Artículo por dar de alta',add:'Agregar nota',signin:'Entrar con Google',pickName:'Toca tu nombre',refresh:'Actualizar',out:'Cerrar sesión',noconn:'Sin conexión. Intenta otra vez.',h_date:'Fecha del conteo',h_before:'Unidades antes',h_after:'Unidades después',h_lines:'Artículos contados',h_hours:'Horas',h_people:'Personas',h_sec:'Segundos por unidad',today:'Hoy',audits:'Auditorías',imp:'Importar',more:'Más',count:'Conteo del',demo:'Demostración con plantas inventadas. No se guarda nada.',
+huddle:'Junta de la mañana',huddleS:'Anuncios, la semana pasada, quién cuenta qué',before:'Subir inventario de ANTES',beforeS:'Exportar del ERP antes de contar',a1:'Revisar artículos inactivos con existencia',countS:'Contar en el ERP con las tabletas',countT:'Contar las plantas',after:'Subir inventario de DESPUÉS',afterS:'Exportar del ERP al terminar de contar',clear:'Resolver las diferencias',close:'Fin del día',closeS:'Comentarios, plantas por identificar, limpiar, cerrar puertas',
 units:'Unidades',b:'Antes',a:'Después',change:'Cambio',open:'Pendientes',done:'Listos',all:'Todos',left:'por revisar',
 inactive:'Inactivos con existencia',notcounted:'Sin contar',big:'Diferencias grandes',noloc:'Sin ubicación',locked:'Artículos bloqueados',top20:'Cambios mayores (20+)',zeroed:'Quedaron en cero',
 needs:'Necesita la lista de artículos del ERP. Se conecta en el siguiente paso.',empty:'No hay nada. Esta lista está limpia.',who:'¿Quién eres?',pick:'Primero elige tu nombre.',
 ok:'Recontado, está bien',fixed:'Corregido en el ERP',undo:'Volver a abrir',note:'Nota (opcional)',cancel:'Cancelar',countedBy:'Último cambio por',
 dollars:'Costo $',units2:'Unidades',limit:'Límite',zeros:'Incluir los que pasaron a 0 o salieron de 0',size:'Tamaño',allSizes:'Todos los tamaños',
-choose:'Elegir archivo',loadB:'Archivo de ANTES',loadA:'Archivo de DESPUÉS',rows:'artículos leídos',latest:'último cambio',miss:'A este archivo le faltan columnas: ',same:'Los dos archivos son iguales. ¿Elegiste el mismo dos veces?',order:'El archivo de DESPUÉS es más antiguo que el de ANTES. Revisa que no estén al revés.',use:'Hacer las auditorías con estos archivos',need:'Carga los dos archivos. Exportación del ERP en Excel o CSV.',
+choose:'Elegir archivo',loadB:'Archivo de ANTES',loadA:'Archivo de DESPUÉS',rows:'artículos leídos',latest:'último cambio',miss:'A este archivo le faltan columnas: ',same:'Los dos archivos son iguales. ¿Elegiste el mismo dos veces?',order:'El archivo de DESPUÉS es más antiguo que el de ANTES. Revisa que no estén al revés.',use:'Subir los dos archivos',need:'Carga los dos archivos. Exportación del ERP en Excel o CSV.',
 info:'Qué hay en esta lista',showing:'Mostrando',of:'de',next:'Lo que sigue',nextS:'Scorecard, calendario y equipo, horas de trabajo, hardgoods, comentarios con fotos.',
 r:{inactive:'Artículos inactivos en el ERP que todavía tienen existencia. Meta: 0.',notcounted:'Plantas con existencia que nadie cambió en la fecha del conteo. Sin hardgoods. Meta: 0.',big:'Cambiados en la fecha del conteo, con un cambio igual o mayor que tu límite. Costo = unidades x ALC30. Sin hardgoods.',noloc:'Plantas con existencia y sin ubicación. Meta: 0.',locked:'Artículos con Locked Status = Yes en el archivo de DESPUÉS. Meta: 0.',top20:'Los 20 cambios más grandes en unidades, solo de 20 o más. Sin la planta de oferta msalpla.',zeroed:'Tenían existencia antes, 0 después.'}}};
 const LISTS=['inactive','notcounted','big','noloc','locked','top20','zeroed'];
@@ -33,76 +33,86 @@ const ticked=id=>!!last('tick',today_(),'day',id);
 function record(type,day,list,code,value,note){const op={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),type,day,list,code,value,note:note||'',who:S.who};S.checks.push(op);if(!LIVE)store.set('checks',S.checks);push(op)}
 const listOf=(A,l)=>l==='inactive'?S.inactive:A[l];
 const openN=(A,l)=>listOf(A,l).filter(i=>!markOf(l,i)).length;
-const badge=n=>n===null?'<span class="badge na">–</span>':`<span class="badge ${n?'':'ok'}">${n?fmt(n):'✓'}</span>`;
+const badge=n=>`<span class="badge ${n?'':'ok'}">${n?fmt(n):'✓'}</span>`;
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON={today:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 2 0 0 1 6 0M8.5 13l2.5 2.5 4.5-5"/>',audits:'<path d="M7 4v16M3.5 7.5L7 4l3.5 3.5M17 20V4M13.500 16.500L17 20l3.500-3.500"/>',imp:'<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',score:'<path d="M5 20v-7M12 20V5M19 20v-10"/>',more:'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M9 9h6M9 13h3"/>'};
 const dateTxt=()=>!countDay(S.items)?'–':new Date(countDay(S.items)).toLocaleDateString(S.lang==='es'?'es-US':'en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 function render(){
-  if(LIVE&&(S.signedOut||!S.who||!S.ready)) return gate();
-  $('nav').hidden=$('.tabs').hidden=false;$('#who').hidden=false;$('#st').hidden=!LIVE;
-  const A=audits(S.items,S.set), total=LISTS.reduce((s,l)=>s+(openN(A,l)||0),0);
   document.documentElement.lang=S.lang;
-  $('#title').textContent='Count Cycle · '+t('count')+' '+dateTxt();
+  const locked=LIVE&&(S.signedOut||!S.who||!S.ready);
+  $('#app').hidden=locked;$('#login').hidden=!locked;
+  if(locked){$('#menu').hidden=true;return gate()}
+  const A=audits(S.items,S.set), total=LISTS.reduce((s,l)=>s+openN(A,l),0);
+  $('#whoami').textContent=t('count')+' '+dateTxt();
   $('#demo').textContent=t('demo');$('#demo').hidden=LIVE;
-  $('#st').textContent=t(S.status||'saved');$('#st').className='status '+(S.status==='offline'?'bad':'');
-  $('#lang').textContent=S.lang==='en'?'Español':'English';
-  $('#who').innerHTML=`<option value="">${t('who')}</option>`+[...new Set([...S.names,S.who].filter(Boolean))].map(n=>`<option ${n===S.who?'selected':''}>${n}</option>`).join('');
-  const nb=['today','audits','imp','score','more'].map(v=>`<button data-view="${v}" class="${S.view===v?'on':''}"><span>${t(v==='imp'?'imp':v)}</span>${v==='audits'?badge(total):''}</button>`).join('');
-  $('nav').innerHTML=nb;$('.tabs').innerHTML=nb;
+  $('#st').hidden=!LIVE;pill(S.status);
+  $('#syncBtn').setAttribute('aria-label',t('refresh'));$('#syncBtn').hidden=!LIVE;
+  $('#userInit').textContent=S.who?S.who[0].toUpperCase():'?';$('#userBtn').setAttribute('aria-label',S.who||t('whoW'));
+  $('#tabs').innerHTML=['today','audits','imp','score','more'].map(v=>`<button class="tab" data-view="${v}" ${S.view===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[v]}</svg><span>${t('t_'+v)}</span>${v==='audits'&&total?`<b class="cnt">${total>99?'99+':total}</b>`:''}</button>`).join('');
   $('main').innerHTML=({today,audits:auditView,imp:importView,score,more})[S.view](A);
+  const c=$('.chips [aria-pressed=true]');if(c)c.parentElement.scrollLeft=c.offsetLeft-c.parentElement.offsetLeft-(c.parentElement.clientWidth-c.offsetWidth)/2;
 }
-function cards(A){return '<div class="grid">'+LISTS.map(l=>{const n=openN(A,l);return `<button class="card" data-list="${l}"><span class="big">${fmt(n)}</span>${t(l)} ${n===0?'<span class="badge ok">✓</span>':''}<div class="sub">${n?t('left'):''}</div></button>`}).join('')+'</div>'}
+function pill(x){$('#stText').textContent=t(x||'saved');$('#st').className='pill '+(x||'')}
+function menu(){
+  const m=$('#menu');if(!m.hidden){m.hidden=true;return}
+  m.innerHTML=`<div class="info">${esc(S.who||t('whoW'))}</div><button id="switch">${t('switchU')}</button><button id="lang">${t('langN')}</button>${LIVE?`<button id="out">${t('out')}</button>`:''}`;m.hidden=false;
+}
+const nameList=()=>[...new Set([...S.names,S.who].filter(Boolean))].map(n=>`<button class="btn" data-name="${esc(n)}">${esc(n)}</button>`).join('');
 function today(A){
   const u=k=>S.items.reduce((s,i)=>s+i[k],0), d=u('after')-u('before');
   const steps=[['huddle','huddle','huddleS'],['before','before','beforeS'],['a1','a1',''],['count','countT','countS'],['after','after','afterS'],['audit','clear',''],['close','close','closeS']];
-  return `<h1>${t('today')}</h1>`+steps.map(([id,h,s],n)=>`<div class="step ${ticked(id)?'done':''}"><button class="dot" data-tick="${id}" aria-label="${t('done')}">${ticked(id)?'✓':n+1}</button><div class="t"><b>${t(h)}</b><div class="sub">${s?t(s):''}</div></div>${id==='before'||id==='after'?`<button data-view="imp">${t('imp')}</button>`:''}${id==='audit'?`<button class="main" data-view="audits">${t('audits')}</button>`:''}</div>`).join('')+
-  `<h2>${t('units')}</h2><div class="grid">${[['b',fmt(u('before'))],['a',fmt(u('after'))],['change',(d>0?'+':'')+fmt(d)]].map(([k,v])=>`<div class="card"><span class="big">${v}</span>${t(k)}</div>`).join('')}</div><h2>${t('audits')}</h2>`+cards(A);
+  return `<h2 class="sect">${t('t_today')}</h2><div class="rows">`+steps.map(([id,h,s])=>`<div class="row ${ticked(id)?'done':''}"><button class="cbx" role="checkbox" aria-checked="${ticked(id)}" data-tick="${id}" aria-label="${t(h)}"><i>${ticked(id)?CHECK:''}</i></button><div class="nm"><b>${t(h)}</b>${s?`<small>${t(s)}</small>`:''}</div>${id==='before'||id==='after'?`<button class="btn sm" data-view="imp">${t('t_imp')}</button>`:''}${id==='a1'?`<button class="btn sm" data-list="inactive">${t('open_')}</button>`:''}${id==='audit'?`<button class="btn sm" data-view="audits">${t('open_')}</button>`:''}</div>`).join('')+
+  `</div><h2 class="sect">${t('units')}</h2><div class="stats">${[['b',fmt(u('before'))],['a',fmt(u('after'))],['change',(d>0?'+':'')+fmt(d)]].map(([k,v])=>`<div><b>${v}</b>${t(k)}</div>`).join('')}</div><h2 class="sect">${t('t_audits')}</h2><div class="rows">${LISTS.map(l=>`<button class="row" data-list="${l}"><span class="nm"><b>${t(l)}</b></span>${badge(openN(A,l))}</button>`).join('')}</div>`;
 }
 function auditView(A){
   const l=S.list, all=listOf(A,l), shown=all.filter(i=>S.filter==='all'||(S.filter==='done')===!!markOf(l,i));
-  const chips=LISTS.map(x=>`<button data-list="${x}" class="${x===l?'on':''}">${t(x)} ${badge(openN(A,x))}</button>`).join('');
+  const chips=LISTS.map(x=>`<button class="chip" data-list="${x}" aria-pressed="${x===l}">${t(x)} ${badge(openN(A,x))}</button>`).join('');
   const s=S.set, sizes=[...new Set(S.items.map(i=>i.size))].filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-  const settings=l!=='big'?'':`<div class="tools"><button data-mode="usd" class="${s.mode==='usd'?'on':''}">${t('dollars')}</button><button data-mode="qty" class="${s.mode==='qty'?'on':''}">${t('units2')}</button>
+  const settings=l!=='big'?'':`<div class="tools"><button class="chip" data-mode="usd" aria-pressed="${s.mode==='usd'}">${t('dollars')}</button><button class="chip" data-mode="qty" aria-pressed="${s.mode==='qty'}">${t('units2')}</button>
   <label>${t('limit')} <input id="limit" type="number" min="0" inputmode="numeric" style="width:90px" value="${s.mode==='usd'?s.usd:s.qty}"></label>
   <label>${t('size')} <select id="size"><option value="all">${t('allSizes')}</option>${sizes.map(z=>`<option ${z===s.size?'selected':''}>${esc(z)}</option>`).join('')}</select></label>
-  <label><input id="zeros" type="checkbox" style="min-height:22px;width:22px" ${s.zeros?'checked':''}> ${t('zeros')}</label></div>`;
-  const rows=shown.map(i=>{const m=markOf(l,i),d=i.after-i.before;return `<button class="row ${m?'done':''}" data-item="${esc(i.code)}"><span class="loc ${i.loc?'':'none'}">${esc(i.loc||'?')}</span><span class="t"><b>${esc(i.name)}</b><span class="sub">${esc([i.size,i.form,i.code,i.by].filter(Boolean).join(' · '))}${m?' · ✓ '+esc(m.who):''}</span></span><span class="num"><b>${fmt(i.before)} → ${fmt(i.after)}</b><span class="sub">${d>0?'+':''}${fmt(d)} · $${fmt(Math.round(Math.abs(d*i.cost)))}</span></span></button>`}).join('');
-  return `<div class="head"><h1>${t(l)}</h1><button class="info" data-info aria-label="${t('info')}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button></div>
-  <div class="tools">${chips}</div>${settings}<div class="tools">${['open','done','all'].map(f=>`<button data-filter="${f}" class="${S.filter===f?'on':''}">${t(f)}</button>`).join('')}<span class="mute">${t('showing')} ${shown.length} ${t('of')} ${all.length}</span></div>`+
-  (rows||`<div class="good">${!S.items.length&&l!=='inactive'?t('noinv'):all.length?'✓':t('empty')}</div>`);
+  <label><input id="zeros" type="checkbox" ${s.zeros?'checked':''}> ${t('zeros')}</label></div>`;
+  const rows=shown.map(i=>{const m=markOf(l,i),d=i.after-i.before;return `<button class="row ${m?'done':''}" data-item="${esc(i.code)}"><span class="loc ${i.loc?'':'none'}">${esc(i.loc||'?')}</span><span class="nm"><b>${esc(i.name)}</b><small>${esc([i.size,i.form,i.code,i.by].filter(Boolean).join(' · '))}${m?' · ✓ '+esc(m.who):''}</small></span><span class="num"><b>${fmt(i.before)} → ${fmt(i.after)}</b><small>${d>0?'+':''}${fmt(d)} · $${fmt(Math.round(Math.abs(d*i.cost)))}</small></span></button>`}).join('');
+  return `<div class="chips">${chips}</div><h2 class="sect">${t(l)}<button class="info-btn" data-info aria-label="${t('info')}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button></h2>${settings}<div class="tools">${['open','done','all'].map(f=>`<button class="chip" data-filter="${f}" aria-pressed="${S.filter===f}">${t(f)}</button>`).join('')}<span class="mute" style="margin:0">${t('showing')} ${fmt(shown.length)} ${t('of')} ${fmt(all.length)}</span></div><div class="rows">`+
+  (rows||`<div class="empty">${!S.items.length&&l!=='inactive'?t('noinv'):CHECK+t('empty')}</div>`)+'</div>';
 }
 function importView(){
-  const f=S.files, box=k=>`<div class="card"><b>${t(k==='b'?'loadB':'loadA')}</b><div class="tools"><input type="file" accept=".csv,.xlsx,.xls" data-file="${k}" aria-label="${t('choose')}"></div>${f[k]?f[k].missing?`<div class="warn">${t('miss')}${esc(f[k].missing.join(', '))}</div>`:`<div class="good">✓ ${esc(f[k].fname)}<br>${fmt(f[k].n)} ${t('rows')} · ${t('latest')} ${new Date(f[k].latest).toLocaleDateString('en-US')}</div>`:''}</div>`;
+  const f=S.files, box=k=>`<div class="box"><b>${t(k==='b'?'loadB':'loadA')}</b><label class="btn">${t('choose')}<input type="file" accept=".csv,.xlsx,.xls" data-file="${k}"></label>${f[k]?f[k].missing?`<div class="warn bad">${t('miss')}${esc(f[k].missing.join(', '))}</div>`:`<div class="good">✓ ${esc(f[k].fname)}<br>${fmt(f[k].n)} ${t('rows')} · ${t('latest')} ${new Date(f[k].latest).toLocaleDateString('en-US')}</div>`:''}</div>`;
   const ready=f.b?.map&&f.a?.map, same=ready&&JSON.stringify(f.a.map)===JSON.stringify(f.b.map), swapped=ready&&f.a.latest<f.b.latest;
-  return `<h1>${t('imp')}</h1><p class="mute">${t('need')}</p>${S.importOn?'':`<div class="warn">${t('impOff')}</div>`}<div class="grid">${box('b')}${box('a')}</div>${same?`<div class="warn">${t('same')}</div>`:''}${swapped?`<div class="warn">${t('order')}</div>`:''}<div class="tools"><button class="main" id="run" ${ready&&!same&&!swapped&&S.importOn?'':'disabled style="opacity:.4"'}>${t('use')}</button></div>`;
+  return `<h2 class="sect">${t('t_imp')}</h2><p class="mute">${t('need')}</p>${S.importOn||!LIVE?'':`<div class="warn">${t('impOff')}</div>`}<div class="two">${box('b')}${box('a')}</div>${same?`<div class="warn bad" style="margin-top:12px">${t('same')}</div>`:''}${swapped?`<div class="warn bad" style="margin-top:12px">${t('order')}</div>`:''}<div class="tools" style="margin-top:14px"><button class="btn primary" id="run" ${ready&&!same&&!swapped&&(S.importOn||!LIVE)?'':'disabled'}>${t('use')}</button></div>`;
 }
 function score(){
   const h=['date','before','after','lines','hours','people','sec'];
-  return `<h1>${t('score')}</h1><div class="scroll"><table><tr>${h.map(k=>`<th>${t('h_'+k)}</th>`).join('')}</tr>${S.history.map(r=>`<tr>${h.map(k=>`<td>${esc(r[k])}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  return `<h2 class="sect">${t('t_score')}</h2><div class="tw"><table><tr>${h.map(k=>`<th>${t('h_'+k)}</th>`).join('')}</tr>${S.history.map(r=>`<tr>${h.map(k=>`<td>${esc(r[k])}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
 function more(){
   const notes=S.checks.filter(c=>c.type==='note').slice(-30).reverse();
-  return `<h1>${t('more')}</h1><h2>${t('noteT')}</h2><div class="tools"><select id="kind">${['challenge','idreq','setup'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select></div><textarea id="text" maxlength="500"></textarea><div class="tools"><button class="main" id="addnote">${t('add')}</button></div>${notes.map(n=>`<div class="step"><div class="t"><b>${esc(n.value)}</b><div class="sub">${t(n.list)} · ${esc(n.who)} · ${esc(n.day)}</div></div></div>`).join('')}`;
+  return `<h2 class="sect">${t('noteT')}</h2><div class="box"><select id="kind" aria-label="${t('noteT')}">${['challenge','idreq','setup'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select><textarea id="text" maxlength="500" aria-label="${t('add')}"></textarea><button class="btn primary" id="addnote">${t('add')}</button></div>${notes.length?`<div class="rows" style="margin-top:12px">${notes.map(n=>`<div class="row"><div class="nm"><b>${esc(n.value)}</b><small>${t(n.list)} · ${esc(n.who)} · ${esc(n.day)}</small></div></div>`).join('')}</div>`:''}`;
 }
 function dialog(html){const d=$('dialog');d.innerHTML=html;d.showModal()}
 document.addEventListener('click',e=>{
+  const inUser=e.target.closest('#userBtn');if(inUser)return menu();if(!e.target.closest('#menu .info'))$('#menu').hidden=true;
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
-  if(d.view){S.view=d.view;scrollTo(0,0)}
-  else if(d.list){S.list=d.list;S.view='audits';S.filter='open';scrollTo(0,0)}
+  if(d.view){S.view=d.view;$('#scroll').scrollTop=0}
+  else if(d.list){S.list=d.list;S.view='audits';S.filter='open';$('#scroll').scrollTop=0}
   else if(d.filter)S.filter=d.filter;
   else if(d.mode)S.set.mode=d.mode;
   else if(d.tick)record('tick',today_(),'day',d.tick,ticked(d.tick)?'':'1');
   else if(b.id==='addnote'){const v=$('#text').value.trim();if(!v)return;record('note',today_(),$('#kind').value,'',v)}
   else if(b.id==='out'){store.set('token','');S.signedOut=true;S.ready=false}
-  else if(b.id==='lang'){S.lang=S.lang==='en'?'es':'en';store.set('lang',S.lang)}
+  else if(b.id==='lang'||d.lang){S.lang=d.lang||(S.lang==='en'?'es':'en');store.set('lang',S.lang)}
+  else if(b.id==='syncBtn'){load();return}
+  else if(b.id==='switch'){dialog(`<h2>${t('whoW')}</h2><div class="namestep">${nameList()}</div><div class="tools"><button class="btn" data-close>${t('cancel')}</button></div>`);return}
   else if(b.id==='run'){
     if(!LIVE){S.items=merge(S.files.b,S.files.a);S.countDate=new Date(countDay(S.items)).toLocaleDateString('en-US');S.view='today'}
-    else{dialog(`<p>${t('impAsk')}</p><div class="tools"><button class="main" id="doimport">${t('yes')}</button><button data-close>${t('cancel')}</button></div>`);return}}
+    else{dialog(`<p>${t('impAsk')}</p><div class="tools"><button class="btn primary" id="doimport">${t('yes')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);return}}
   else if(b.id==='doimport'){b.disabled=true;b.textContent=t('saving');
-    call('import',{before:S.files.b.rows,after:S.files.a.rows}).then(()=>{$('dialog').close();S.files={};S.view='today';return load()}).catch(e=>dialog(`<div class="warn">${esc(e.message)}</div><form method="dialog"><button>OK</button></form>`));return}
-  else if(d.info!==undefined){dialog(`<h2>${t(S.list)}</h2><p>${t('r')[S.list]}</p><form method="dialog"><button>OK</button></form>`);return}
-  else if(d.item){if(!S.who){dialog(`<p>${t('pick')}</p><form method="dialog"><button>OK</button></form>`);return}
+    call('import',{before:S.files.b.rows,after:S.files.a.rows}).then(()=>{$('dialog').close();S.files={};S.view='today';return load()}).catch(e=>dialog(`<div class="warn bad">${esc(e.message)}</div><form method="dialog" class="tools"><button class="btn">OK</button></form>`));return}
+  else if(d.info!==undefined){dialog(`<h2>${t(S.list)}</h2><p>${t('r')[S.list]}</p><form method="dialog" class="tools"><button class="btn">OK</button></form>`);return}
+  else if(d.item){if(!S.who){dialog(`<h2>${t('whoW')}</h2><div class="namestep">${nameList()}</div>`);return}
     const i=[...(S.list==='inactive'?S.inactive:S.items)].find(x=>x.code===d.item),m=markOf(S.list,i);
-    dialog(`<h2>${esc(i.name)}</h2><p class="mute">${esc(i.code)} · ${esc(i.size)} · ${t('countedBy')}: ${esc(i.by||'–')} ${esc(i.date)}</p><p class="big">${fmt(i.before)} → ${fmt(i.after)}</p>
-    <input id="note" style="width:100%" maxlength="200" placeholder="${t('note')}" value="${esc(m?.note||'')}"><div class="tools">${m?`<button data-mark="" data-code="${esc(i.code)}">${t('undo')}</button>`:`<button class="main" data-mark="ok" data-code="${esc(i.code)}">${t('ok')}</button><button data-mark="fixed" data-code="${esc(i.code)}">${t('fixed')}</button>`}<button data-close>${t('cancel')}</button></div>`);return}
+    dialog(`<h2>${esc(i.name)}</h2><p class="mute">${esc(i.code)} · ${esc(i.size)} · ${t('countedBy')}: ${esc(i.by||'–')} ${esc(i.date)}</p><p class="qty">${fmt(i.before)} → ${fmt(i.after)}</p>
+    <input id="note" style="width:100%" maxlength="200" placeholder="${t('note')}" value="${esc(m?.note||'')}"><div class="tools">${m?`<button class="btn" data-mark="" data-code="${esc(i.code)}">${t('undo')}</button>`:`<button class="btn primary" data-mark="ok" data-code="${esc(i.code)}">${t('ok')}</button><button class="btn" data-mark="fixed" data-code="${esc(i.code)}">${t('fixed')}</button>`}<button class="btn" data-close>${t('cancel')}</button></div>`);return}
   else if(d.mark!==undefined){record('mark',S.countDate,S.list,d.code,d.mark,$('#note').value);$('dialog').close()}
   else if(d.close!==undefined){$('dialog').close();return}
   else return;
@@ -110,8 +120,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',async e=>{
   const x=e.target;
-  if(x.id==='who'){S.who=x.value;store.set('who',S.who)}
-  else if(x.id==='limit')S.set[S.set.mode]=Math.max(0,+x.value||0);
+  if(x.id==='limit')S.set[S.set.mode]=Math.max(0,+x.value||0);
   else if(x.id==='size')S.set.size=x.value;
   else if(x.id==='zeros')S.set.zeros=x.checked;
   else if(x.dataset.file){const f=x.files[0];if(!f)return;let r;
@@ -120,12 +129,18 @@ document.addEventListener('change',async e=>{
   else return;
   render();
 });
+let gLang='';
 function gate(){
-  $('nav').hidden=$('.tabs').hidden=true;$('#who').hidden=$('#st').hidden=$('#demo').hidden=true;$('#title').textContent='Count Cycle';
-  $('#lang').textContent=S.lang==='en'?'Español':'English';
-  const signed=store.get('token','')&&!S.signedOut;
-  $('main').innerHTML=`<div class="gate">${!signed?`<h1>${t('signin')}</h1><div id="gbtn"></div>`:!S.ready?`<h1>…</h1>${S.status==='offline'?`<p>${t('noconn')}</p><button id="retry">${t('refresh')}</button>`:''}`:`<h1>${t('pickName')}</h1>${S.names.map(n=>`<button data-name="${esc(n)}">${esc(n)}</button>`).join('')}`}</div>`;
-  if(!signed&&window.google){google.accounts.id.initialize({client_id:CONFIG.CLIENT_ID,callback:async r=>{try{const j=await call('login',{idToken:r.credential});store.set('token',j.token);S.signedOut=false;await load()}catch(e){dialog(`<div class="warn">${esc(e.message)}</div><form method="dialog"><button>OK</button></form>`)}}});google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',width:320})}
+  const signed=store.get('token','')&&!S.signedOut, pick=signed&&S.ready;
+  $('#loginSub').textContent=t('tag');
+  document.querySelectorAll('.langsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $('#gbox').hidden=!!signed;$('#nameStep').hidden=!signed;$('#retry').hidden=!(signed&&!pick&&S.status==='offline');$('#retry').textContent=t('refresh');
+  if(signed){$('#loginErr').textContent=!pick&&S.status==='offline'?t('noconn'):'';$('#nameStep').innerHTML=pick?`<b>${t('whoW')}</b>${nameList()}`:S.status==='offline'?'':`<b>${t('loading')}</b>`;return}
+  if(!window.google||gLang===S.lang)return; // draw Google's button once per language
+  gLang=S.lang;$('#gbtn').textContent='';
+  google.accounts.id.initialize({client_id:CONFIG.CLIENT_ID,auto_select:false,callback:async r=>{$('#loginErr').textContent='';
+    try{const j=await call('login',{idToken:r.credential});store.set('token',j.token);S.signedOut=false;S.status='';render();await load()}catch(e){$('#loginErr').textContent=e.message||t('noconn')}}});
+  google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',width:300,text:'signin_with',locale:S.lang});
 }
 async function load(){
   if(!LIVE){Object.assign(S,demoData(),{ready:true,checks:store.get('checks',[])});return render()}
@@ -135,8 +150,8 @@ async function load(){
   catch(e){if(e.auth){store.set('token','');S.signedOut=true;S.ready=false}else S.status='offline'}
   if(!$('dialog').open&&!['text','limit','note'].includes(document.activeElement?.id))render();
 }
-onStatus=x=>{S.status=x||'';const e=$('#st');if(e){e.textContent=t(S.status||'saved');e.className='status '+(x==='offline'?'bad':'')}};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.name){S.who=b.dataset.name;store.set('who',S.who);render()}else if(b.id==='retry')load()});
+onStatus=x=>{S.status=x||'';pill(S.status)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.name){S.who=b.dataset.name;store.set('who',S.who);if($('dialog').open)$('dialog').close();render()}else if(b.id==='retry'){S.status='';render();load()}});
 addEventListener('online',flush);
 setInterval(()=>{if(LIVE&&S.ready&&!document.hidden&&!S.files.a&&!S.files.b){flush();load()}},30000);
 load();flush();

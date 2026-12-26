@@ -1,4 +1,4 @@
-const CACHE='cc-v1';
+const CACHE='cc-v2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x))))));
 // Network first; the saved copy only if the network is slow or gone.

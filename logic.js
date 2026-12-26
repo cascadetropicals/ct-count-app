@@ -5,6 +5,10 @@ const hard=i=>String(i.cat).toLowerCase()==='hardgoods';
 const day=s=>{const m=String(s||'').match(/^(\d+)\/(\d+)\/(\d+)/);return m?new Date(+m[3]<100?2000+ +m[3]:+m[3],m[1]-1,+m[2]).getTime():0};
 const countDay=items=>items.reduce((m,i)=>Math.max(m,day(i.date)),0);
 const diff=i=>i.after-i.before;
+// Audit 3 limits, from the top right of tab '#3 discrepancies': up to 4in 10 units, 5-6in 6 units, 8in+ $50.
+// Not covered there: 7in counts like 6in; sizes that are not in inches (small, Each, blank) use $50.
+// Mika, 2026-12-26: $50 or more always counts too, so a few expensive small plants are not missed.
+const sizeLimit=size=>{const m=String(size).match(/^(\d+(?:\.\d+)?)\s*in$/i),n=m?+m[1]:99;return n<=4?{qty:10,usd:50}:n<8?{qty:6,usd:50}:{usd:50}};
 const byPlace=(a,b)=>(a.loc||'').localeCompare(b.loc||'',undefined,{numeric:true})||a.size.localeCompare(b.size,undefined,{numeric:true})||a.name.localeCompare(b.name);
 function audits(items,set){
   const cd=countDay(items), plants=items.filter(i=>!hard(i));
@@ -13,7 +17,8 @@ function audits(items,set){
     if(set.size!=='all' && i.size!==set.size) return false;
     if(set.zeros && ((i.after===0&&i.before>0)||(i.before===0&&i.after>0))) return true;
     const d=Math.abs(diff(i));
-    return set.mode==='usd' ? d*i.cost>=set.usd : d>=set.qty;
+    const L=set.mode==='size'?sizeLimit(i.size):set.mode==='usd'?{usd:set.usd}:{qty:set.qty};
+    return d>0&&((L.usd!=null&&d*i.cost>=L.usd)||(L.qty!=null&&d>=L.qty));
   }).sort(byPlace);
   return {
     notcounted: plants.filter(i=>i.after>0&&day(i.date)<cd).sort(byPlace),
@@ -44,4 +49,4 @@ function readExport(rows,isAfter){
 function merge(b,a){
   return Object.values(a.map).map(i=>({...i,before:b.map[i.code]?.qty||0,after:i.qty}));
 }
-if(typeof module!=='undefined') module.exports={toItem,audits,readExport,merge,countDay};
+if(typeof module!=='undefined') module.exports={sizeLimit,toItem,audits,readExport,merge,countDay};

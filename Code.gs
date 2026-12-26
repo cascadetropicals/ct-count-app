@@ -5,7 +5,8 @@ var CC = {
   after: {tab: 'Inv(after counting)', header: 3},
   erp: {tab: 'ERP(ITEMS EXPORT)', header: 4},
   checks: 'App checks',
-  importOn: false, // stays off until compared with the sheet's own Inventory Import script
+  importOn: true, // gives the same result as the sheet's own Inventory Import menu (checked 2026-12-26)
+  autoFile: '12w-tOUAs7GKD6YiRQLurU1UqxT2X9yTN', // inventory.csv, saved to Drive every night by GrowFlo
   clientId: '796335216653-im30hq9jmqe028l7fsjapeqnu5ptrqt6.apps.googleusercontent.com',
   access: {wb: '1AXuyYBAw2yviN_e6IwaQrdhB5KOu4ubrdN9ti7MW9HU', tab: 'APP ACCESS', header: 7, app: 'Count Cycle'}
 };
@@ -18,7 +19,8 @@ function doPost(e) {
     if (!email) return out_({ok: false, error: 'auth'});
     if (q.action === 'load') return out_(load_());
     if (q.action === 'save') return out_(save_(q.ops, email));
-    if (q.action === 'import') return out_(import_(q.before, q.after));
+    if (q.action === 'import') return out_(import_(q.which, q.rows));
+    if (q.action === 'importAuto') return out_(importAuto_());
     return out_({ok: false, error: 'unknown action'});
   } catch (err) { console.error(err.stack || err); return out_({ok: false, error: String(err.message || err)}); }
 }
@@ -90,7 +92,7 @@ function load_() {
     if (!(b > 0 || a.qty > 0 || a.locked || today)) return; // nothing any audit could show
     items.push({code: c, name: a.name, size: a.size, form: a.form, cat: a.cat, loc: a.loc, cost: a.cost, before: b, after: a.qty, date: a.date, by: a.by, locked: a.locked});
   });
-  return {ok: true, items: items, countDate: countDate, inactive: inactive_(ss), history: history_(ss), names: Object.keys(names).sort(), checks: checks_(ss), importOn: CC.importOn};
+  return {ok: true, items: items, countDate: countDate, inactive: inactive_(ss), history: history_(ss), names: Object.keys(names).sort(), checks: checks_(ss), beforeRows: Object.keys(before).length, auto: autoInfo_(), importOn: CC.importOn};
 }
 // Same rule as tab '#1 onhand+inactive': column AT = "Yes" and column W (Active) blank.
 function inactive_(ss) {
@@ -109,7 +111,7 @@ function checks_(ss) {
   if (!s || s.getLastRow() < 5) return [];
   var from = Math.max(5, s.getLastRow() - 1999);
   return s.getRange(from, 1, s.getLastRow() - from + 1, 10).getDisplayValues().map(function (r) {
-    return {id: r[1], day: r[2].replace(/^'/, ''), type: r[3], list: r[4], code: r[5], value: r[6], note: r[7], who: r[8]};
+    return {at: r[0], id: r[1], day: r[2].replace(/^'/, ''), type: r[3], list: r[4], code: r[5], value: r[6], note: r[7], who: r[8]};
   });
 }
 function clean_(x) { var s = String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').slice(0, 500); return /^[=+\-@]/.test(s) ? "'" + s : s; }
@@ -122,41 +124,66 @@ function save_(ops, email) {
     var seen = {};
     if (s.getLastRow() >= 5) s.getRange(5, 2, s.getLastRow() - 4, 1).getDisplayValues().forEach(function (r) { seen[r[0]] = 1; });
     var now = Utilities.formatDate(new Date(), 'America/Los_Angeles', 'yyyy-MM-dd HH:mm:ss');
-    var rows = ops.filter(function (o) { return ['mark', 'tick', 'note'].indexOf(o.type) >= 0 && !seen[o.id]; }).map(function (o) {
+    var rows = ops.filter(function (o) { return ['mark', 'tick', 'note', 'upload'].indexOf(o.type) >= 0 && !seen[o.id]; }).map(function (o) {
       return [now, clean_(o.id), "'" + String(o.day).slice(0, 10), o.type, clean_(o.list), clean_(o.code), clean_(o.value), clean_(o.note), clean_(o.who), email];
     });
     if (rows.length) s.getRange(Math.max(s.getLastRow(), 4) + 1, 1, rows.length, 10).setValues(rows);
     return {ok: true};
   } finally { lock.releaseLock(); }
 }
-/* ---- import (off until checked) ---- */
-function import_(before, after) {
+/* ---- upload: one file at a time (BEFORE in the morning, AFTER when counting is done) ----
+   Same result as the sheet's own menu 'Inventory Import': header row and data go to B:Y, nothing else is touched. */
+var COLS = ['Quantity Available', 'Quantity on Hand', 'Item Code', 'Sales Name', 'Plant Form', 'Size', 'Category', 'Common Name', 'Botanical Name', 'Barcode', 'ALC30', 'Price',
+  'Location', 'Exclude from Online', 'Avl.', 'Amended At Date', 'Amended At Time', 'Amended by', 'Last In Date', 'Last In Time', 'Last Out Date', 'Last Out Time', 'Locked Status', 'Locally Grown'];
+var MUST = ['Item Code', 'Quantity on Hand', 'Sales Name', 'Size', 'Category', 'Location', 'ALC30', 'Amended At Date', 'Amended by'];
+function import_(which, file) {
   if (!CC.importOn) return {ok: false, error: 'Import is switched off'};
+  var cfg = which === 'before' ? CC.before : which === 'after' ? CC.after : null;
+  if (!cfg) return {ok: false, error: 'bad request'};
+  var rows = prepare_(file, which === 'after' ? MUST.concat('Locked Status') : MUST); // checks everything before anything is cleared
   var lock = LockService.getScriptLock(); lock.waitLock(30000);
   try {
-    var ss = SpreadsheetApp.openById(CC.book);
-    var jobs = [[CC.before, before], [CC.after, after]].map(function (j) { return prepare_(ss, j[0], j[1]); }); // check both before writing either
-    jobs.forEach(function (j) {
-      var old = j.sheet.getLastRow() - j.header;
-      if (old > 0) j.sheet.getRange(j.header + 1, 1, old, j.width).clearContent();
-      j.sheet.getRange(j.header + 1, 1, j.rows.length, j.width).setValues(j.rows);
-    });
+    var sheet = SpreadsheetApp.openById(CC.book).getSheetByName(cfg.tab), room = sheet.getMaxRows() - cfg.header + 1;
+    if (rows.length > room) throw new Error('The file has more rows than the sheet tab');
+    while (rows.length < room) rows.push(COLS.map(function () { return ''; })); // one write: new data and empty rest, never a half-empty tab
+    sheet.getRange(cfg.header, 2, room, COLS.length).setValues(rows);
+    SpreadsheetApp.flush();
     return {ok: true};
   } finally { lock.releaseLock(); }
 }
-function prepare_(ss, cfg, file) {
-  if (!file || file.length < 1001 || file.length > 8000) throw new Error('File has an unexpected number of rows');
-  var sheet = ss.getSheetByName(cfg.tab);
-  var head = sheet.getRange(cfg.header, 1, 1, 25).getDisplayValues()[0], src = file[0];
-  ['Item Code', 'Quantity on Hand', 'Location', 'ALC30', 'Amended At Date'].forEach(function (n) { if (src.indexOf(n) < 0) throw new Error('File is missing column ' + n); });
-  var rows = file.slice(1).filter(function (r) { return r[src.lastIndexOf('Item Code')]; }).map(function (r, i) {
-    return head.map(function (name, c) {
-      if (c === 0) return '=D' + (cfg.header + 1 + i);
-      var at = src.lastIndexOf(name), x = at < 0 ? '' : String(r[at] == null ? '' : r[at]);
-      return /^[=+@]/.test(x) ? "'" + x : x;
-    });
-  });
-  return {sheet: sheet, header: cfg.header, width: head.length, rows: rows};
+/* BEFORE from last night's automatic ERP file: no download needed. */
+function autoInfo_() {
+  try {
+    var t = DriveApp.getFileById(CC.autoFile).getLastUpdated();
+    return {at: Utilities.formatDate(t, 'America/Los_Angeles', 'MM/dd/yyyy h:mm a'), fresh: Date.now() - t.getTime() < 30 * 36e5};
+  } catch (err) { console.error(err); return null; }
+}
+function importAuto_() {
+  var info = autoInfo_();
+  if (!info) throw new Error('The automatic ERP file cannot be opened. Please choose a file.');
+  if (!info.fresh) throw new Error('The automatic ERP file is old (' + info.at + '). Please choose a file.');
+  var rows = Utilities.parseCsv(DriveApp.getFileById(CC.autoFile).getBlob().getDataAsString('UTF-8').replace(/^\uFEFF/, ''));
+  var other = {'Code': 'Item Code', 'Cost Price': 'Price'}; // this file names two columns differently and has no Plant Form
+  for (var h = 0; h < Math.min(rows.length, 10); h++) if (rows[h].indexOf('Quantity on Hand') >= 0) { rows[h] = rows[h].map(function (n) { return other[n] || n; }); break; }
+  if (h >= Math.min(rows.length, 10)) throw new Error('The automatic ERP file looks different than usual. Please choose a file.');
+  var today = time_(Utilities.formatDate(new Date(), 'America/Los_Angeles', 'M/d/yyyy')), d = rows[h].indexOf('Amended At Date'), c = rows[h].indexOf('Amended At Time');
+  // Same limit as the check in the BEFORE tab: changes from 6:00 on count day mean counting may have started.
+  if (rows.slice(h + 1).some(function (r) { return time_(r[d]) >= today && parseInt(r[c], 10) >= 6; })) throw new Error('The automatic ERP file already has changes from today. Please choose a file from before the count.');
+  var res = import_('before', rows);
+  if (res.ok) { res.n = rows.length - h - 1; res.at = info.at; }
+  return res;
+}
+function prepare_(file, must) {
+  var h = -1;
+  for (var r = 0; file && r < Math.min(file.length, 10); r++) if (file[r].indexOf('Item Code') >= 0 && file[r].indexOf('Quantity on Hand') >= 0) { h = r; break; }
+  if (h < 0) throw new Error('This is not an inventory export');
+  var src = file[h], code = src.lastIndexOf('Item Code');
+  must.forEach(function (n) { if (src.indexOf(n) < 0) throw new Error('The file is missing column ' + n); });
+  var data = file.slice(h + 1).filter(function (x) { return String(x[code] == null ? '' : x[code]).trim(); });
+  if (data.length < 1000) throw new Error('The file has only ' + data.length + ' items. Is it the full inventory?');
+  return [COLS.slice()].concat(data.map(function (x) {
+    return COLS.map(function (n) { var at = src.lastIndexOf(n), v = at < 0 || x[at] == null ? '' : String(x[at]); return /^[=+@]/.test(v) ? "'" + v : v; });
+  }));
 }
 /** Run once in the editor: read-only check that all tabs open. */
-function selfTest() { var r = load_(); console.log(r.countDate, r.items.length, r.inactive.length, r.history.length, accessList_() ? 'access list ok' : 'access list NOT readable'); }
+function selfTest() { var r = load_(); console.log(r.countDate, r.items.length, r.inactive.length, r.history.length, accessList_() ? 'access list ok' : 'access list NOT readable', r.auto ? 'ERP file ' + r.auto.at : 'ERP file NOT readable'); }

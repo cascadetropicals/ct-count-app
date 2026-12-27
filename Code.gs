@@ -166,12 +166,13 @@ function newest_(rows, h) {
   return m;
 }
 function sheetHas_(ss, cfg) { return ss.getSheetByName(cfg.tab).getRange(cfg.header + 1, 4).getDisplayValues()[0][0] !== ''; }
-// Counting has started: someone tapped Start (or ticked the count step) today, or AFTER is already in the sheet.
+// BEFORE is locked: AFTER is in the sheet, today's BEFORE is in and it is 7:00 or later (counts start at 7), or the count step is ticked.
 function started_(ss) {
   if (sheetHas_(ss, CC.after)) return true;
-  var today = pacific_('yyyy-MM-dd'), on = {};
-  checks_(ss).forEach(function (c) { if (c.type === 'tick' && c.day === today && (c.code === 'start' || c.code === 'count')) on[c.code] = c.value !== ''; });
-  return !!(on.start || on.count);
+  var today = pacific_('yyyy-MM-dd'), done = false;
+  if (Number(pacific_('H')) >= 7 && PropertiesService.getScriptProperties().getProperty('BEFORE_DAY') === today && sheetHas_(ss, CC.before)) return true;
+  checks_(ss).forEach(function (c) { if (c.type === 'tick' && c.day === today && c.code === 'count') done = c.value !== ''; });
+  return done;
 }
 function checkBefore_() {
   if (started_(SpreadsheetApp.openById(CC.book))) throw new Error('Counting has started. The BEFORE inventory is locked.');

@@ -128,7 +128,9 @@ function checks_(ss) {
   return checksOf_(s.getRange(5, 1, s.getLastRow() - 4, 10).getDisplayValues());
 }
 function checksOf_(rows) {
-  return rows.slice(-2000).map(function (r) {
+  var keep = rows.slice(-2000), old = rows.slice(0, -2000);
+  for (var i = old.length - 1; i >= 0; i--) if (old[i][3] === 'team') { keep.unshift(old[i]); break; } // names stay known, however long ago they were set
+  return keep.map(function (r) {
     var g = function (i) { return r[i] == null ? '' : String(r[i]); };
     return {at: g(0), id: g(1), day: g(2).replace(/^'/, ''), type: g(3), list: g(4), code: g(5), value: g(6), note: g(7), who: g(8)};
   });
@@ -143,7 +145,7 @@ function save_(ops, email) {
     var seen = {};
     if (s.getLastRow() >= 5) s.getRange(5, 2, s.getLastRow() - 4, 1).getDisplayValues().forEach(function (r) { seen[r[0]] = 1; });
     var now = Utilities.formatDate(new Date(), 'America/Los_Angeles', 'yyyy-MM-dd HH:mm:ss');
-    var rows = ops.filter(function (o) { return ['mark', 'tick', 'note', 'upload'].indexOf(o.type) >= 0 && !seen[o.id]; }).map(function (o) {
+    var rows = ops.filter(function (o) { return ['mark', 'tick', 'note', 'upload', 'team'].indexOf(o.type) >= 0 && !seen[o.id]; }).map(function (o) {
       return [now, clean_(o.id), "'" + String(o.day).slice(0, 10), o.type, clean_(o.list), clean_(o.code), clean_(o.value), clean_(o.note), clean_(o.who), email];
     });
     if (rows.length) s.getRange(Math.max(s.getLastRow(), 4) + 1, 1, rows.length, 10).setValues(rows);

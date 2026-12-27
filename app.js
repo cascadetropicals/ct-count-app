@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US');
-const T={en:{leftN:'left',clear_:'Clear',back:'Back',limits:'Limits',right:'Count is right',fixedB:'Fixed',doneN:'Done',tapHint:'Tap a plant to add a note.',ofDone:'done',nextL:'Next list',d:{inactive:'Inactive in the ERP, but has stock',notcounted:'Has stock, not touched on count day',big:'Count changed a lot',noloc:'Has stock, but no location',locked:'Still locked in the ERP',top20:'Biggest changes, count a second time',zeroed:'Had stock before, now 0'},open_:'Open',tag:'Count day for the Cascade Tropicals team',whoW:'Who is working?',newName:'Type your name',cont:'Continue',noinvS:'The sheet clears the inventory every Friday. Differences show again after the next upload.',switchU:'Switch user',langN:'Español',loading:'Loading…',signing:'Signing in…',updating:'Updating…',t_today:'Checklist',t_audits:'Differences',t_imp:'Upload',saved:'Saved',saving:'Saving…',offline:'Offline, will retry',noinv:'No inventory uploaded for this count yet.',impOff:'Upload is not switched on yet. Keep pasting into the sheet, then tap refresh here.',signin:'Sign in with Google',pickName:'Tap your name',refresh:'Refresh',out:'Sign out',noconn:'No connection. Try again.',today:'Today',audits:'Audits',imp:'Import',count:'Count of',demo:'Demo with made-up plants. Nothing is saved.',
+const T={en:{leftN:'left',clear_:'Clear',back:'Back',limits:'Limits',right:'Count is right',fixedB:'Fixed',doneN:'Done',tapHint:'Tap a plant to add a note.',ofDone:'done',nextL:'Next list',d:{inactive:'Inactive in the ERP, but has stock',notcounted:'Has stock, not touched on count day',big:'Count changed a lot',noloc:'Has stock, but no location',locked:'Still locked in the ERP',top20:'Biggest changes, count a second time',zeroed:'Had stock before, now 0'},open_:'Open',manager:'Manager',myList:'My recounts',leftToDo:'items to recount',otherS:'other',noSizes:'no sizes',fxE:'They are checked with the next AFTER upload.',teamStep:'Who recounts what',teamNone:'Add the names for today',setUp:'Set up',change:'Change',teamS:'They choose their name after signing in and see only their own sizes. It stays like this until you change it.',person:'Person',addP:'Add person',remove:'Remove',whoSizes:'Who gets which size?',swap:'Swap both',saveB:'Save',errEmpty:'Please fill in every name, or remove the empty one.',errSame:'Two people have the same name.',tag:'Count day for the Cascade Tropicals team',whoW:'Who is working?',newName:'Type your name',cont:'Continue',noinvS:'The sheet clears the inventory every Friday. Differences show again after the next upload.',switchU:'Switch user',langN:'Español',loading:'Loading…',signing:'Signing in…',updating:'Updating…',t_today:'Checklist',t_audits:'Differences',t_imp:'Upload',saved:'Saved',saving:'Saving…',offline:'Offline, will retry',noinv:'No inventory uploaded for this count yet.',impOff:'Upload is not switched on yet. Keep pasting into the sheet, then tap refresh here.',signin:'Sign in with Google',pickName:'Tap your name',refresh:'Refresh',out:'Sign out',noconn:'No connection. Try again.',today:'Today',audits:'Audits',imp:'Import',count:'Count of',demo:'Demo with made-up plants. Nothing is saved.',
 huddle:'Morning huddle',huddleS:'Announcements, last week, who counts what',before:'BEFORE inventory',a1:'Check inactive items with stock',countS:'Count in the ERP on the tablets',countT:'Count the plants',after:'AFTER inventory',afterS:'Export from the ERP when counting is done',clear:'Clear the differences',close:'End of day',closeS:'Feedback, ID requests, clean up, lock doors',
 units:'Units',b:'Before',a:'After',change:'Change',open:'Open',done:'Done',all:'All',left:'to check',
 inactive:'Inactive with stock',notcounted:'Not counted',big:'Big differences',noloc:'No location',locked:'Locked items',top20:'Top changes (20+)',zeroed:'Zeroed out',
@@ -11,7 +11,7 @@ bySize:'By size',sizeRule:'Up to 4in: 10 units · 5 to 7in: 6 units · Any size:
 choose:'Choose file',loadB:'BEFORE inventory',loadA:'AFTER inventory',whenB:'Loads by itself every morning',whenA:'When counting is done, and again after every recount',loadedA:'Loaded automatically',loadedP:'Uploaded',justNow:'just now',erpFrom:'ERP inventory from',bySheet:'Imported in the sheet',noneLeft:'Nothing left',afterWait:'First the BEFORE inventory',afterFirst:'Shows after the AFTER upload',whyNone:'Not loaded yet',whyOld:'Last night’s ERP file did not arrive. Please choose a file.',whyErr:'Could not load by itself. Please choose a file.',whyCount:'Kept on purpose: a count was done, but its AFTER inventory is not uploaded yet.',fixT:'Something wrong? Replace it',lockedB:'BEFORE is locked: counting has started.',tooOld:'This file is too old. It was downloaded',getNew:'Please download a new one from the ERP (not older than 15 minutes).',startB:'Start',startQ:'Start counting now?',startS:'From now on nobody can change the BEFORE inventory.',startedT:'Started',undo:'Undo',chooseA:'Choose AFTER file',sendB:'Upload',autoB:'Use last night’s ERP inventory',autoAgain:'Load last night’s ERP inventory again',autoS:'One tap, no file needed. ERP file from',lateBefore2:'This replaces the BEFORE inventory that is already in the sheet. Continue?',sending:'Uploading…',replace:'Upload again and replace',other:'Choose another file',upFail:'Not uploaded',oldAfter:'The newest change in this file is not from today. Is it really the AFTER file?',noBefore:'There is no BEFORE inventory yet. Upload that one first, or every plant shows as a big difference.',beforeIn:'BEFORE inventory is in.',beforeInS:'The differences show after you upload the AFTER inventory.',howT:'How to do it',teamT:'Team',small:'2in–4in',big6:'5in+, HB, other',newAfter:'Upload a new AFTER',again_:'Upload again',againS:'After recounting and fixing in the ERP, upload AFTER again. Repeat until all lists are clear.',uploadNr:'upload no.',fxT:'marked Fixed',fxS:'Upload a new AFTER. The app then checks them in the ERP file.',stillS:'Marked Fixed, but the new AFTER still shows it',changedS:'The quantity changed after it was checked',how:['Check that everyone has saved their counts in the ERP.','In the ERP, open Actual Inventory and download it as CSV.','Come back here and tap the green button. The file is in Downloads (Android) or Files, Downloads (iPhone, iPad).','Tap <b>Upload</b>. An AFTER file must not be older than 15 minutes.'],rows:'items',latest:'latest change',miss:'This file is missing columns: ',
 info:'What is on this list',showing:'Showing',of:'of',
 r:{inactive:'Items marked inactive in the ERP that still have stock. Goal: 0.',notcounted:'Plants with stock that nobody changed on the count date. Hardgoods are left out. Goal: 0.',big:'Changed on the count date, with a change at or above the limit. By size: up to 4in 10 units, 5 to 7in 6 units, and any size from $50. You can switch to one limit for all sizes. Cost = units changed x ALC30. Hardgoods are left out.',noloc:'Plants with stock and no location. Goal: 0.',locked:'Items with Locked Status = Yes in the AFTER file. Goal: 0.',top20:'The 20 largest unit changes, showing only 20 or more. Sale plant msalpla is left out.',zeroed:'Had stock before, 0 after.'}},
-es:{leftN:'pendientes',clear_:'Listo',back:'Atrás',limits:'Límites',right:'Conteo correcto',fixedB:'Corregido',doneN:'Listos',tapHint:'Toca una planta para agregar una nota.',ofDone:'listos',nextL:'Siguiente lista',d:{inactive:'Inactivo en el ERP, pero con existencia',notcounted:'Con existencia, sin tocar el día del conteo',big:'El conteo cambió mucho',noloc:'Con existencia, pero sin ubicación',locked:'Sigue bloqueado en el ERP',top20:'Cambios más grandes, contar otra vez',zeroed:'Tenía existencia antes, ahora 0'},open_:'Abrir',tag:'Día de conteo del equipo de Cascade Tropicals',whoW:'¿Quién está trabajando?',newName:'Escribe tu nombre',cont:'Continuar',noinvS:'La hoja borra el inventario cada viernes. Las diferencias vuelven a salir después de subir el próximo.',switchU:'Cambiar de usuario',langN:'English',loading:'Cargando…',signing:'Entrando…',updating:'Actualizando…',t_today:'Lista del día',t_audits:'Diferencias',t_imp:'Subir',saved:'Guardado',saving:'Guardando…',offline:'Sin conexión, se reintentará',noinv:'Todavía no hay inventario subido para este conteo.',impOff:'Subir archivos todavía no está activado. Sigue pegando en la hoja y después toca actualizar aquí.',signin:'Entrar con Google',pickName:'Toca tu nombre',refresh:'Actualizar',out:'Cerrar sesión',noconn:'Sin conexión. Intenta otra vez.',today:'Hoy',audits:'Auditorías',imp:'Importar',count:'Conteo del',demo:'Demostración con plantas inventadas. No se guarda nada.',
+es:{leftN:'pendientes',clear_:'Listo',back:'Atrás',limits:'Límites',right:'Conteo correcto',fixedB:'Corregido',doneN:'Listos',tapHint:'Toca una planta para agregar una nota.',ofDone:'listos',nextL:'Siguiente lista',d:{inactive:'Inactivo en el ERP, pero con existencia',notcounted:'Con existencia, sin tocar el día del conteo',big:'El conteo cambió mucho',noloc:'Con existencia, pero sin ubicación',locked:'Sigue bloqueado en el ERP',top20:'Cambios más grandes, contar otra vez',zeroed:'Tenía existencia antes, ahora 0'},open_:'Abrir',manager:'Encargado',myList:'Mis reconteos',leftToDo:'artículos por recontar',otherS:'otros',noSizes:'sin tamaños',fxE:'Se revisan con la próxima subida de DESPUÉS.',teamStep:'Quién recuenta qué',teamNone:'Agrega los nombres de hoy',setUp:'Definir',change:'Cambiar',teamS:'Eligen su nombre al entrar y ven solo sus tamaños. Queda así hasta que lo cambies.',person:'Persona',addP:'Agregar persona',remove:'Quitar',whoSizes:'¿Quién recibe qué tamaño?',swap:'Intercambiar',saveB:'Guardar',errEmpty:'Escribe todos los nombres o quita el vacío.',errSame:'Dos personas tienen el mismo nombre.',tag:'Día de conteo del equipo de Cascade Tropicals',whoW:'¿Quién está trabajando?',newName:'Escribe tu nombre',cont:'Continuar',noinvS:'La hoja borra el inventario cada viernes. Las diferencias vuelven a salir después de subir el próximo.',switchU:'Cambiar de usuario',langN:'English',loading:'Cargando…',signing:'Entrando…',updating:'Actualizando…',t_today:'Lista del día',t_audits:'Diferencias',t_imp:'Subir',saved:'Guardado',saving:'Guardando…',offline:'Sin conexión, se reintentará',noinv:'Todavía no hay inventario subido para este conteo.',impOff:'Subir archivos todavía no está activado. Sigue pegando en la hoja y después toca actualizar aquí.',signin:'Entrar con Google',pickName:'Toca tu nombre',refresh:'Actualizar',out:'Cerrar sesión',noconn:'Sin conexión. Intenta otra vez.',today:'Hoy',audits:'Auditorías',imp:'Importar',count:'Conteo del',demo:'Demostración con plantas inventadas. No se guarda nada.',
 huddle:'Junta de la mañana',huddleS:'Anuncios, la semana pasada, quién cuenta qué',before:'Inventario de ANTES',a1:'Revisar artículos inactivos con existencia',countS:'Contar en el ERP con las tabletas',countT:'Contar las plantas',after:'Inventario de DESPUÉS',afterS:'Exportar del ERP al terminar de contar',clear:'Resolver las diferencias',close:'Fin del día',closeS:'Comentarios, plantas por identificar, limpiar, cerrar puertas',
 units:'Unidades',b:'Antes',a:'Después',change:'Cambio',open:'Pendientes',done:'Listos',all:'Todos',left:'por revisar',
 inactive:'Inactivos con existencia',notcounted:'Sin contar',big:'Diferencias grandes',noloc:'Sin ubicación',locked:'Artículos bloqueados',top20:'Cambios mayores (20+)',zeroed:'Quedaron en cero',
@@ -22,7 +22,7 @@ choose:'Elegir archivo',loadB:'Inventario de ANTES',loadA:'Inventario de DESPUÉ
 info:'Qué hay en esta lista',showing:'Mostrando',of:'de',
 r:{inactive:'Artículos inactivos en el ERP que todavía tienen existencia. Meta: 0.',notcounted:'Plantas con existencia que nadie cambió en la fecha del conteo. Sin hardgoods. Meta: 0.',big:'Cambiados en la fecha del conteo, con un cambio igual o mayor que el límite. Por tamaño: hasta 4in 10 unidades, 5 a 7in 6 unidades, y cualquier tamaño desde $50. Puedes usar un solo límite para todos los tamaños. Costo = unidades x ALC30. Sin hardgoods.',noloc:'Plantas con existencia y sin ubicación. Meta: 0.',locked:'Artículos con Locked Status = Yes en el archivo de DESPUÉS. Meta: 0.',top20:'Los 20 cambios más grandes en unidades, solo de 20 o más. Sin la planta de oferta msalpla.',zeroed:'Tenían existencia antes, 0 después.'}}};
 const LISTS=['inactive','notcounted','big','noloc','locked','top20','zeroed'];
-let S={lang:store.get('lang','en'),view:'today',list:'inactive',inList:false,lim:false,showDone:false,who:store.get('who',''),items:[],inactive:[],checks:[],names:[],countDate:'',importOn:false,beforeRows:0,auto:null,morning:'',fix:'',startMine:0,team:store.get('team','all'),sending:'',demo:{},
+let S={lang:store.get('lang','en'),view:'today',list:'inactive',inList:false,lim:false,showDone:false,who:store.get('who',''),items:[],inactive:[],checks:[],countDate:'',importOn:false,beforeRows:0,auto:null,morning:'',fix:'',startMine:0,team:store.get('team','all'),role:store.get('role','mgr'),mgrOpen:false,draft:null,sending:'',demo:{},
   set:{mode:'size',usd:50,qty:10,zeros:false,size:'all',top:20},files:{},status:'',ready:false,signedOut:false};
 const today_=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());
 const t=k=>T[S.lang][k];
@@ -41,8 +41,24 @@ function markState(l,i){const m=markRaw(l,i);if(!m)return {};
   if(COUNTY.includes(l)&&(v==='ok')===same)return {done:m.c};
   return {again:v==='ok'?'changed':'still'}}
 const markOf=(l,i)=>markState(l,i).done||null;
-// The two recount teams, same split as the sheet's two checklist files: 2in, 3in, 4in / everything else and hanging baskets.
-const TEAMS=['all','small','big6'],inTeam=(i,k)=>k==='all'||(k==='small')===['2in','3in','4in'].includes(i.size);
+/* Who recounts which sizes. The manager sets it on the checklist; it stays until someone changes it.
+   Stored as one readable row in App checks: 'Cesly=2in,3in,4in|Angie=5in,6in,7in+,other'. Every size belongs to exactly one person.
+   Until it is set, the split of the two old checklist sheets is used: 2in-4in / everything else. */
+const BUCKETS=['2in','3in','4in','5in','6in','7in+','other'];
+const bucket=size=>{const m=/^(\d+(?:\.\d+)?)\s*in$/i.exec(String(size).trim()),n=m?+m[1]:0;return n>=7?'7in+':BUCKETS.includes(n+'in')?n+'in':'other'};
+let peopleMemo=[null,-1,[]];
+function people(){
+  if(peopleMemo[0]===S.checks&&peopleMemo[1]===S.checks.length)return peopleMemo[2];
+  let v='';for(let n=S.checks.length-1;n>=0;n--)if(S.checks[n].type==='team'){v=S.checks[n].value;break}
+  const out=v?v.split('|').map(x=>{const [name,b]=x.split('=');return {name,sizes:(b||'').split(',').filter(Boolean)}}).filter(x=>x.name):[];
+  peopleMemo=[S.checks,S.checks.length,out];return out;
+}
+const isEmp=()=>S.role==='emp'&&people().some(x=>x.name===S.who);
+const teams=()=>people().length?['all',...people().map(x=>x.name)]:['all','small','big6'];
+const teamKey=()=>isEmp()?S.who:teams().includes(S.team)?S.team:'all';
+const teamName=k=>k==='all'?t('allSizes'):k==='small'||k==='big6'?t(k):esc(k);
+const inTeam=(i,k)=>{if(k==='all')return true;const x=people().find(y=>y.name===k);return x?x.sizes.includes(bucket(i.size)):(k==='small')===['2in','3in','4in'].includes(i.size)};
+const sizesText=x=>x.sizes.length?x.sizes.map(b=>b==='other'?t('otherS'):b).join(', '):t('noSizes');
 const openTeam=(A,l,k)=>listOf(A,l).filter(i=>inTeam(i,k)&&!markOf(l,i)).length;
 const sumTeam=(A,k)=>LISTS.reduce((s,l)=>s+openTeam(A,l,k),0);
 const ticked=id=>!!last('tick',today_(),'day',id);
@@ -57,16 +73,18 @@ const ICON={today:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 
 const dateTxt=()=>!countDay(S.items)?'–':new Date(countDay(S.items)).toLocaleDateString(S.lang==='es'?'es-US':'en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 function render(){
   document.documentElement.lang=S.lang;
+  if(S.ready&&S.role==='emp'&&S.who&&!isEmp()){S.who='';store.set('who','')} // the manager changed the names: choose again
   const locked=LIVE&&(S.signedOut||!S.who||!S.ready);
   $('#app').hidden=locked;$('#login').hidden=!locked;
   if(locked){$('#menu').hidden=true;return gate()}
   $('#nameStep').innerHTML='';
-  const A=audits(S.items,{...S.set,size:'all'}), total=sumTeam(A,S.team);
-  $('#whoami').textContent=S.items.length?t('count')+' '+dateTxt():S.who;
+  const A=audits(S.items,{...S.set,size:'all'}), total=sumTeam(A,teamKey());
+  $('#whoami').textContent=[isEmp()?S.who:'',S.items.length?t('count')+' '+dateTxt():isEmp()?'':S.who].filter(Boolean).join(' · ');
   $('#demo').textContent=t('demo');$('#demo').hidden=LIVE;
   $('#st').hidden=!LIVE;pill(S.status);
   $('#syncBtn').setAttribute('aria-label',t('refresh'));$('#syncBtn').hidden=!LIVE;
   $('#userInit').textContent=S.who?S.who[0].toUpperCase():'?';$('#userBtn').setAttribute('aria-label',S.who||t('whoW'));
+  const emp=isEmp();if(emp)S.view='audits';$('#tabs').hidden=emp;
   $('#tabs').innerHTML=['today','audits','imp'].map(v=>`<button class="tab" data-view="${v}" ${S.view===v?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[v]}</svg><span>${t('t_'+v)}</span>${v==='audits'&&total?`<b class="cnt">${total>99?'99+':total}</b>`:''}</button>`).join('');
   $('main').className=S.view==='audits'?'wide':'';
   $('main').innerHTML=({today,audits:auditView,imp:importView})[S.view](A);
@@ -76,38 +94,41 @@ function menu(){
   const m=$('#menu');if(!m.hidden){m.hidden=true;return}
   m.innerHTML=`<div class="info">${esc(S.who||t('whoW'))}</div><button id="switch">${t('switchU')}</button><button id="lang">${t('langN')}</button>${LIVE?`<button id="out">${t('out')}</button>`:''}`;m.hidden=false;
 }
-// Names: who counted, who used the app before, who used this tablet. Typing a name always works (the sheet is empty from Friday on).
-const names=()=>[...new Set([...S.names,...S.checks.map(c=>c.who),...store.get('names',[]),S.who].filter(Boolean))].sort();
-const nameList=()=>names().map(n=>`<button class="btn" data-name="${esc(n)}">${esc(n)}</button>`).join('')+`<input id="newname" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="${t('newName')}" aria-label="${t('newName')}"><button class="btn primary" id="addname">${t('cont')}</button>`;
-function setWho(n){n=n.trim().replace(/\s+/g,' ');if(!n)return;S.who=n;store.set('who',n);store.set('names',[...new Set([...store.get('names',[]),n])].slice(-12));if($('dialog').open)$('dialog').close();render()}
+// Everyone types their own name. No names of other people are suggested.
+const nameBox=()=>`<input id="newname" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="${t('newName')}" aria-label="${t('newName')}"><button class="btn primary" id="addname">${t('cont')}</button>`;
+// Names set by the manager come first; 'Manager' opens the name box. Without names everyone types a name, as before.
+const chooser=()=>{const ps=people();return !ps.length?nameBox():S.mgrOpen?nameBox()+`<button class="btn" data-mgr="">${t('back')}</button>`:ps.map(x=>`<button class="btn big" data-emp="${esc(x.name)}">${esc(x.name)}</button>`).join('')+`<button class="btn quiet" data-mgr="1">${t('manager')}</button>`};
+function setRole(role,n){if(role!==S.role||role==='emp'){S.inList=false;S.set.size='all';S.view=role==='emp'?'audits':'today'}S.role=role;store.set('role',role);S.mgrOpen=false;setWho(n)}
+function setWho(n){n=n.trim().replace(/\s+/g,' ');if(!n)return;if(S.role!=='emp')n=n[0].toUpperCase()+n.slice(1);S.who=n;store.set('who',n);if($('dialog').open)$('dialog').close();render()}
 function today(A){
   const total=LISTS.reduce((s,l)=>s+openN(A,l),0),u=k=>S.items.reduce((s,i)=>s+i[k],0), d=u('after')-u('before');
-  const auto={before:inSheet('before'),after:inSheet('after'),a1:S.ready&&!openN(A,'inactive'),audit:S.items.length>0&&!total};
+  const auto={team:people().length>0,before:inSheet('before'),after:inSheet('after'),a1:S.ready&&!openN(A,'inactive'),audit:S.items.length>0&&!total};
   const isDone=id=>id in auto?auto[id]:ticked(id);
   // Uploads and lists tick themselves from what is really in the sheet; only the people steps are tapped.
-  const info=id=>id==='before'||id==='after'?`<small class="${auto[id]?'okt':id==='before'?'badt':''}">${auto[id]?stateText(id):id==='before'?t(whyB()):t(auto.before?'afterS':'afterWait')}</small>`:id==='a1'?`<small>${auto.a1?t('noneLeft'):fmt(openN(A,'inactive'))+' '+t('leftN')}</small>`:id==='audit'?`<small>${!S.items.length?t('afterFirst'):auto.audit?t('noneLeft'):fmt(total)+' '+t('leftN')+' · '+t('small')+': '+fmt(sumTeam(A,'small'))+' · '+t('big6')+': '+fmt(sumTeam(A,'big6'))}</small>`:'';
+  const info=id=>id==='team'?`<small class="${auto.team?'okt':''}">${auto.team?people().map(x=>`${esc(x.name)}: ${sizesText(x)}`).join('<br>'):t('teamNone')}</small>`:id==='before'||id==='after'?`<small class="${auto[id]?'okt':id==='before'?'badt':''}">${auto[id]?stateText(id):id==='before'?t(whyB()):t(auto.before?'afterS':'afterWait')}</small>`:id==='a1'?`<small>${auto.a1?t('noneLeft'):fmt(openN(A,'inactive'))+' '+t('leftN')}</small>`:id==='audit'?`<small>${!S.items.length?t('afterFirst'):auto.audit?t('noneLeft'):fmt(total)+' '+t('leftN')+teams().slice(1).map(k=>' · '+teamName(k)+': '+fmt(sumTeam(A,k))).join('')}</small>`:'';
   const st=counting();
-  const act=id=>id==='count'&&!st&&!auto.after?`<button class="btn sm ${auto.before&&!auto.after?'ok':''}" data-start ${auto.before?'':'disabled'}>${t('startB')}</button>`:id==='count'&&!ticked('count')&&S.startMine&&Date.now()-S.startMine<6e5?`<button class="btn sm" data-unstart>${t('undo')}</button>`:id==='before'&&!auto.before||id==='after'&&auto.before?`<button class="btn sm ${id==='after'?'ok':''}" data-view="imp">${t(id==='after'&&auto.after?'again_':'t_imp')}</button>`:id==='a1'&&!auto.a1?`<button class="btn sm" data-list="inactive">${t('open_')}</button>`:id==='audit'&&S.items.length&&!auto.audit?`<button class="btn sm" data-view="audits">${t('open_')}</button>`:'';
-  const steps=[['huddle','huddle','huddleS'],['before','before','beforeS'],['a1','a1',''],['count','countT','countS'],['after','after','afterS'],['audit','clear',''],['close','close','closeS']];
+  const act=id=>id==='team'?`<button class="btn sm" data-teamedit>${t(auto.team?'change':'setUp')}</button>`:id==='count'&&!st&&!auto.after?`<button class="btn sm ${auto.before&&!auto.after?'ok':''}" data-start ${auto.before?'':'disabled'}>${t('startB')}</button>`:id==='count'&&!ticked('count')&&S.startMine&&Date.now()-S.startMine<6e5?`<button class="btn sm" data-unstart>${t('undo')}</button>`:id==='before'&&!auto.before||id==='after'&&auto.before?`<button class="btn sm ${id==='after'?'ok':''}" data-view="imp">${t(id==='after'&&auto.after?'again_':'t_imp')}</button>`:id==='a1'&&!auto.a1?`<button class="btn sm" data-list="inactive">${t('open_')}</button>`:id==='audit'&&S.items.length&&!auto.audit?`<button class="btn sm" data-view="audits">${t('open_')}</button>`:'';
+  const steps=[['huddle','huddle','huddleS'],['team','teamStep',''],['before','before','beforeS'],['a1','a1',''],['count','countT','countS'],['after','after','afterS'],['audit','clear',''],['close','close','closeS']];
   return `<h2 class="sect">${t('t_today')}</h2><div class="rows">`+steps.map(([id,h,s])=>{const dn=isDone(id),self=id in auto;return `<div class="row ${dn&&!self?'done':''}">${self?`<span class="cbx auto ${dn?'on':''}" role="img" aria-label="${t(dn?'doneN':'open')}"><i>${dn?CHECK:''}</i></span>`:`<button class="cbx" role="checkbox" aria-checked="${dn}" data-tick="${id}" aria-label="${t(h)}"><i>${dn?CHECK:''}</i></button>`}<div class="nm"><b>${t(h)}</b>${self?info(id):id==='count'&&st?`<small class="okt">${t('startedT')} ${when(st.at)||t('justNow')} · ${esc(st.who)}<br>${t('lockedB')}</small>`:s?`<small>${t(s)}</small>`:''}</div>${act(id)}</div>`}).join('')+
   `</div>`+(S.items.length?`<h2 class="sect">${t('units')}</h2><div class="stats">${[['b',fmt(u('before'))],['a',fmt(u('after'))],['change',(d>0?'+':'')+fmt(d)]].map(([k,v])=>`<div><b>${v}</b>${t(k)}</div>`).join('')}</div>`:'')+`<h2 class="sect">${t('t_audits')}</h2><div class="rows">${LISTS.map(l=>`<button class="row" data-list="${l}"><span class="nm"><b>${t(l)}</b></span>${badge(noData(l)?null:openN(A,l))}</button>`).join('')}</div>`;
 }
 // Lists about the count itself get two answers; the others are only "fixed in the ERP".
 function auditView(A){
-  const l=S.list,s=S.set,all=listOf(A,l).filter(i=>inTeam(i,S.team)),sized=all.filter(i=>s.size==='all'||i.size===s.size),openI=sized.filter(i=>!markOf(l,i)),doneI=sized.filter(i=>markOf(l,i));
-  const side=LISTS.map((x,n)=>{const c=noData(x)?null:openTeam(A,x,S.team);return `<button class="row aud" data-list="${x}" ${x===l?'aria-current="true"':''}><span class="stepn ${c===0?'ok':''}">${c===0?CHECK:n<6?n+1:'+'}</span><span class="nm"><b>${t(x)}</b><small>${t('d')[x]}</small></span><span class="left ${c?'':'zero'}">${c===null?'–':c?`<b>${fmt(c)}</b> ${t('leftN')}`:t('clear_')}</span></button>`}).join('');
+  const l=S.list,s=S.set,all=listOf(A,l).filter(i=>inTeam(i,teamKey())),sized=all.filter(i=>s.size==='all'||i.size===s.size),openI=sized.filter(i=>!markOf(l,i)),doneI=sized.filter(i=>markOf(l,i));
+  const side=LISTS.map((x,n)=>{const c=noData(x)?null:openTeam(A,x,teamKey());return `<button class="row aud" data-list="${x}" ${x===l?'aria-current="true"':''}><span class="stepn ${c===0?'ok':''}">${c===0?CHECK:n<6?n+1:'+'}</span><span class="nm"><b>${t(x)}</b><small>${t('d')[x]}</small></span><span class="left ${c?'':'zero'}">${c===null?'–':c?`<b>${fmt(c)}</b> ${t('leftN')}`:t('clear_')}</span></button>`}).join('');
   const sizes=[...new Set(all.map(i=>i.size))].filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   const sizeSel=sizes.length>1||s.size!=='all'?`<select id="size" aria-label="${t('size')}"><option value="all">${t('allSizes')}</option>${[...new Set([...sizes,...(s.size==='all'?[]:[s.size])])].map(z=>`<option ${z===s.size?'selected':''}>${esc(z)}</option>`).join('')}</select>`:'';
   const limits=l!=='big'||!S.lim?'':`<div class="box lim"><div class="tools" style="margin:0">${[['size','bySize'],['usd','dollars'],['qty','units2']].map(([m,k])=>`<button class="chip" data-mode="${m}" aria-pressed="${s.mode===m}">${t(k)}</button>`).join('')}${s.mode==='size'?'':`<label>${t('limit')} <input id="limit" type="number" min="0" inputmode="numeric" style="width:90px" value="${s.mode==='usd'?s.usd:s.qty}"></label>`}<label><input id="zeros" type="checkbox" ${s.zeros?'checked':''}> ${t('zeros')}</label></div>${s.mode==='size'?`<p class="mute" style="margin:0">${t('sizeRule')}</p>`:''}</div>`;
   const row=i=>{const ms=markState(l,i),m=ms.done,d=i.after-i.before;return `<div class="row item ${m?'done':''}"><button class="tap" data-item="${esc(i.code)}"><span class="loc ${i.loc?'':'none'}">${esc(i.loc||'?')}</span><span class="nm"><b>${esc(i.name)}</b><small>${esc([i.size,i.form,i.code].filter(Boolean).join(' · '))}${m?` · ✓ ${esc(m.who)}${m.note?' · '+esc(m.note):''}`:i.by?' · '+esc(i.by):''}</small>${ms.again?`<small class="badt">${t(ms.again==='still'?'stillS':'changedS')}</small>`:''}</span><span class="num">${COUNTY.includes(l)?`<b class="dif ${d<0?'neg':'pos'}">${d>0?'+':d<0?'−':''}${fmt(Math.abs(d))}</b><small>${fmt(i.before)} → ${fmt(i.after)}</small>`:`<b class="dif">${fmt(i.after)}</b><small>${t('units2').toLowerCase()}</small>`}</span></button>${m?'':`<span class="acts">${COUNTY.includes(l)?`<button class="btn sm ok" data-mark="ok" data-code="${esc(i.code)}">${t('right')}</button>`:''}<button class="btn sm" data-mark="fixed" data-code="${esc(i.code)}">${t('fixedB')}</button></span>`}</div>`};
-  const teamSel=`<div class="team" role="group" aria-label="${t('teamT')}">${TEAMS.map(k=>`<button data-team="${k}" aria-pressed="${S.team===k}">${t(k==='all'?'allSizes':k)}</button>`).join('')}</div>`;
-  const fx=S.items.length?S.checks.slice(lastAfter()+1).filter((c,n,a)=>c.type==='mark'&&c.day===S.countDate&&c.list!=='inactive'&&c.value.startsWith('fixed')&&!a.slice(n+1).some(x=>x.type==='mark'&&x.list===c.list&&x.code===c.code)).length:0;
-  const again=fx?`<div class="warn" style="margin-top:12px"><b>${fmt(fx)} ${t('fxT')}</b><br>${t('fxS')}<br><button class="btn sm ok" style="margin-top:10px" data-view="imp">${t('newAfter')}</button></div>`:'';
-  const nx=LISTS.find(x=>x!==l&&!noData(x)&&openTeam(A,x,S.team)>0);
+  const emp=isEmp(),me=emp&&people().find(x=>x.name===S.who),mine=emp?LISTS.reduce((s,x)=>s+(noData(x)?0:listOf(A,x).filter(i=>inTeam(i,S.who)).length),0):0,open=emp?sumTeam(A,S.who):0;
+  const teamSel=emp?`<div class="mine"><b>${S.items.length?fmt(open):'–'}</b><span>${t('leftToDo')}<small>${fmt(mine-open)} ${t('ofDone')} · ${sizesText(me)}</small></span></div>`:`<div class="team" role="group" aria-label="${t('teamT')}">${teams().map(k=>`<button data-team="${esc(k)}" aria-pressed="${teamKey()===k}">${teamName(k)}</button>`).join('')}</div>`;
+  const fx=S.items.length?S.checks.slice(lastAfter()+1).filter((c,n,a)=>c.type==='mark'&&c.day===S.countDate&&c.list!=='inactive'&&c.value.startsWith('fixed')&&(teamKey()==='all'||S.items.some(i=>i.code===c.code&&inTeam(i,teamKey())))&&!a.slice(n+1).some(x=>x.type==='mark'&&x.list===c.list&&x.code===c.code)).length:0;
+  const again=fx?`<div class="warn" style="margin-top:12px"><b>${fmt(fx)} ${t('fxT')}</b><br>${t(emp?'fxE':'fxS')}${emp?'':`<br><button class="btn sm ok" style="margin-top:10px" data-view="imp">${t('newAfter')}</button>`}</div>`:'';
+  const nx=LISTS.find(x=>x!==l&&!noData(x)&&openTeam(A,x,teamKey())>0);
   const body=noData(l)?`<div class="rows"><div class="empty"><b>${t(S.beforeRows?'beforeIn':'noinv')}</b>${t(S.beforeRows?'beforeInS':'noinvS')}</div></div>`:
     (openI.length?`<div class="rows">${openI.map(row).join('')}</div>`:`<div class="rows"><div class="empty">${CHECK}${t('empty')}${nx?`<div style="margin-top:14px"><button class="btn primary" data-list="${nx}">${t('nextL')}: ${t(nx)}</button></div>`:''}</div></div>`)+
     (doneI.length?`<details class="donebox" ${S.showDone?'open':''}><summary>${t('doneN')} (${fmt(doneI.length)})</summary><div class="rows">${doneI.map(row).join('')}</div></details>`:'');
-  return `<div class="split ${S.inList?'inlist':''}"><aside><h2 class="sect">${t('t_audits')}</h2>${teamSel}<div class="rows">${side}</div>${again}</aside><section><div class="lhead"><button class="icon-btn backb" data-back aria-label="${t('back')}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${t(l)}</h2><button class="info-btn" data-info aria-label="${t('info')}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button><span class="grow"></span>${noData(l)?'':sizeSel}${l==='big'&&!noData(l)?`<button class="btn sm" data-lim aria-expanded="${!!S.lim}">${t('limits')}</button>`:''}</div>
+  return `<div class="split ${S.inList?'inlist':''}"><aside><h2 class="sect">${t(emp?'myList':'t_audits')}</h2>${teamSel}<div class="rows">${side}</div>${again}</aside><section><div class="lhead"><button class="icon-btn backb" data-back aria-label="${t('back')}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${t(l)}</h2><button class="info-btn" data-info aria-label="${t('info')}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button><span class="grow"></span>${noData(l)?'':sizeSel}${l==='big'&&!noData(l)&&!emp?`<button class="btn sm" data-lim aria-expanded="${!!S.lim}">${t('limits')}</button>`:''}</div>
   ${sized.length&&!noData(l)?`<div class="prog"><i style="width:${Math.round(100*doneI.length/sized.length)}%"></i></div><p class="mute">${fmt(doneI.length)} ${t('of')} ${fmt(sized.length)} ${t('ofDone')}. ${t('tapHint')}</p>`:''}${limits}${body}</section></div>`;
 }
 // Newest upload of this file today (Pacific), from the shared App checks tab.
@@ -169,10 +190,33 @@ async function send(k){
 }
 function demoImport(k,f){S.demo={...S.demo,[k]:f};const b=S.demo.before,a=S.demo.after;S.beforeRows=1;if(b&&a){S.items=merge(b,a);S.countDate=new Date(countDay(S.items)).toLocaleDateString('en-US')}}
 document.addEventListener('toggle',e=>{if(e.target.classList?.contains('donebox'))S.showDone=e.target.open;if(e.target.dataset?.fix&&e.target.isConnected)S.fix=e.target.open?e.target.dataset.fix:''},true);
-function dialog(html){const d=$('dialog');d.innerHTML=html;d.showModal()}
+function teamDialog(){
+  const d=S.draft,nm=n=>d.names[n].trim()||`${t('person')} ${n+1}`;
+  dialog(`<h2>${t('teamStep')}</h2><p>${t('teamS')}</p><div class="names">${d.names.map((n,k)=>`<div><input data-pname="${k}" maxlength="20" autocomplete="off" autocapitalize="words" value="${esc(n)}" placeholder="${t('person')} ${k+1}" aria-label="${t('person')} ${k+1}">${d.names.length>1?`<button class="icon-btn" data-pdel="${k}" aria-label="${t('remove')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''}</div>`).join('')}</div>
+  ${d.names.length<4?`<button class="btn sm" data-padd>${t('addP')}</button>`:''}<h3>${t('whoSizes')}</h3><div class="own">${BUCKETS.map(b=>`<div><b>${b==='other'?t('otherS'):b}</b><span class="team">${d.names.map((n,k)=>`<button data-own="${b}:${k}" aria-pressed="${d.own[b]===k}">${esc(nm(k))}</button>`).join('')}</span></div>`).join('')}</div>
+  ${d.names.length===2?`<button class="btn sm" data-swap>${t('swap')}</button>`:''}<p class="err" id="teamErr"></p><div class="tools"><button class="btn primary" data-teamsave>${t('saveB')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);
+}
+function teamAction(d){
+  const w=S.draft;
+  if(d.teamedit!==undefined){const ps=people();S.draft={names:ps.length?ps.map(x=>x.name):['',''],own:Object.fromEntries(BUCKETS.map(b=>{const k=ps.findIndex(x=>x.sizes.includes(b));return [b,ps.length?Math.max(k,0):['2in','3in','4in'].includes(b)?0:1]}))}}
+  else if(d.padd!==undefined)w.names.push('');
+  else if(d.pdel!==undefined){const k=+d.pdel;w.names.splice(k,1);for(const b of BUCKETS)w.own[b]=w.own[b]===k?0:w.own[b]>k?w.own[b]-1:w.own[b]}
+  else if(d.own){const [b,k]=d.own.split(':');w.own[b]=+k}
+  else if(d.swap!==undefined)for(const b of BUCKETS)w.own[b]=1-w.own[b];
+  else if(d.teamsave!==undefined){
+    const names=w.names.map(n=>n.replace(/[=|,<>]/g,' ').trim().replace(/\s+/g,' ')).map(n=>n&&n[0].toUpperCase()+n.slice(1));
+    const err=names.some(n=>!n)?'errEmpty':new Set(names.map(n=>n.toLowerCase())).size<names.length?'errSame':'';
+    if(err){$('#teamErr').textContent=t(err);return}
+    $('dialog').close();record('team',today_(),'assign','',names.map((n,k)=>n+'='+BUCKETS.filter(b=>w.own[b]===k).join(',')).join('|'));render();return}
+  else return false;
+  if($('dialog').open)$('dialog').close();teamDialog();
+}
+document.addEventListener('input',e=>{const k=e.target.dataset?.pname;if(k===undefined)return;S.draft.names[k]=e.target.value;document.querySelectorAll(`[data-own$=":${k}"]`).forEach(b=>b.textContent=e.target.value.trim()||`${t('person')} ${+k+1}`)});
+function dialog(html){const d=$('dialog');d.innerHTML=html;d.showModal();d.scrollTop=0}
 document.addEventListener('click',e=>{
   const inUser=e.target.closest('#userBtn');if(inUser)return menu();if(!e.target.closest('#menu .info'))$('#menu').hidden=true;
   const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(['teamedit','padd','pdel','own','swap','teamsave'].some(k=>d[k]!==undefined))return teamAction(d);
   if(d.view){S.view=d.view;S.inList=false;$('#scroll').scrollTop=0}
   else if(d.list){S.list=d.list;S.view='audits';S.inList=true;S.showDone=false;S.set.size='all';$('#scroll').scrollTop=0}
   else if(d.team){S.team=d.team;store.set('team',d.team);S.set.size='all'}
@@ -183,15 +227,15 @@ document.addEventListener('click',e=>{
   else if(d.startyes!==undefined){$('dialog').close();S.startMine=Date.now();record('tick',today_(),'day','start','1')}
   else if(d.unstart!==undefined){S.startMine=0;record('tick',today_(),'day','start','')}
   else if(d.tick)record('tick',today_(),'day',d.tick,ticked(d.tick)?'':'1');
-  else if(b.id==='out'){store.set('token','');store.set('data',null);S.signedOut=true;S.ready=false}
+  else if(b.id==='out'){store.set('token','');store.set('data',null);S.who='';store.set('who','');S.role='mgr';store.set('role','mgr');S.mgrOpen=false;S.signedOut=true;S.ready=false}
   else if(b.id==='lang'||d.lang){S.lang=d.lang||(S.lang==='en'?'es':'en');store.set('lang',S.lang)}
   else if(b.id==='syncBtn'){load();return}
-  else if(b.id==='switch'){dialog(`<h2>${t('whoW')}</h2><div class="namestep">${nameList()}</div><div class="tools"><button class="btn" data-close>${t('cancel')}</button></div>`);return}
+  else if(b.id==='switch'){S.mgrOpen=false;dialog(`<h2>${t('whoW')}</h2><div class="namestep" data-choose>${chooser()}</div><div class="tools"><button class="btn" data-close>${t('cancel')}</button></div>`);return}
   else if(d.send){send(d.send);return}
   else if(d.auto!==undefined){if(locked()){render();return}if(upToday('before')||S.items.length){dialog(`<p>${t('lateBefore2')}</p><div class="tools"><button class="btn primary" data-autoyes>${t('replace')}</button><button class="btn" data-close>${t('cancel')}</button></div>`);return}sendAuto();return}
   else if(d.autoyes!==undefined){$('dialog').close();sendAuto();return}
   else if(d.info!==undefined){dialog(`<h2>${t(S.list)}</h2><p>${t('r')[S.list]}</p><form method="dialog" class="tools"><button class="btn">OK</button></form>`);return}
-  else if(d.item){if(!S.who){dialog(`<h2>${t('whoW')}</h2><div class="namestep">${nameList()}</div>`);return}
+  else if(d.item){if(!S.who){dialog(`<h2>${t('whoW')}</h2><div class="namestep" data-choose>${chooser()}</div>`);return}
     const i=[...(S.list==='inactive'?S.inactive:S.items)].find(x=>x.code===d.item),m=markOf(S.list,i);
     dialog(`<h2>${esc(i.name)}</h2><p class="mute">${esc(i.code)} · ${esc(i.size)} · ${t('countedBy')}: ${esc(i.by||'–')} ${esc(i.date)}</p><p class="qty">${fmt(i.before)} → ${fmt(i.after)}</p>
     <input id="note" style="width:100%" maxlength="200" placeholder="${t('note')}" value="${esc(m?.note||'')}"><div class="tools">${m?`<button class="btn" data-mark="" data-code="${esc(i.code)}">${t('undo')}</button>`:(COUNTY.includes(S.list)?`<button class="btn primary" data-mark="ok" data-code="${esc(i.code)}">${t('ok')}</button>`:'')+`<button class="btn" data-mark="fixed" data-code="${esc(i.code)}">${t('fixed')}</button>`}<button class="btn" data-close>${t('cancel')}</button></div>`);return}
@@ -219,13 +263,14 @@ document.addEventListener('change',async e=>{
   else return;
   render();
 });
+store.set('names',null); // old name suggestions
 let gLang='';
 function gate(){
   const signed=store.get('token','')&&!S.signedOut, pick=signed&&S.ready;
   $('#loginSub').textContent=t('tag');
   document.querySelectorAll('.langsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
   $('#gbox').hidden=!!signed;$('#nameStep').hidden=!signed;$('#retry').hidden=!(signed&&!pick&&S.status==='offline');$('#retry').textContent=t('refresh');
-  if(signed){$('#loginErr').textContent=!pick&&S.status==='offline'?t('noconn'):'';$('#nameStep').innerHTML=pick?`<b>${t('whoW')}</b>${nameList()}`:S.status==='offline'?'':`<b>${t('loading')}</b>`;return}
+  if(signed){$('#loginErr').textContent=!pick&&S.status==='offline'?t('noconn'):'';$('#nameStep').innerHTML=pick?`<b>${t('whoW')}</b><div class="namestep" data-choose>${chooser()}</div>`:S.status==='offline'?'':`<b>${t('loading')}</b>`;return}
   if(!window.google||gLang===S.lang)return; // draw Google's button once per language
   gLang=S.lang;$('#gbtn').textContent='';
   google.accounts.id.initialize({client_id:CONFIG.CLIENT_ID,auto_select:false,callback:async r=>{$('#loginErr').textContent='';
@@ -234,21 +279,21 @@ function gate(){
   google.accounts.id.renderButton($('#gbtn'),{theme:'outline',size:'large',width:300,text:'signin_with',locale:S.lang});
 }
 // The last data stays on this device, so the app opens at once; fresh data follows a moment later.
-const SAVE=['items','inactive','names','countDate','importOn','beforeRows','auto','morning','checks'];
+const SAVE=['items','inactive','countDate','importOn','beforeRows','auto','morning','checks'];
 function take(j,old){
-  Object.assign(S,{items:j.items,inactive:j.inactive,names:j.names,countDate:j.countDate,importOn:j.importOn,beforeRows:j.beforeRows||0,auto:j.auto||null,morning:j.morning||'',checks:j.checks.filter(c=>!queue.some(q=>q.id===c.id)).concat(queue),ready:true,status:old?'updating':''});
+  Object.assign(S,{items:j.items,inactive:j.inactive,countDate:j.countDate,importOn:j.importOn,beforeRows:j.beforeRows||0,auto:j.auto||null,morning:j.morning||'',checks:j.checks.filter(c=>!queue.some(q=>q.id===c.id)).concat(queue),ready:true,status:old?'updating':''});
   if(!old)store.set('data',{day:today_(),...Object.fromEntries(SAVE.map(k=>[k,j[k]]))});
 }
 async function load(){
   if(!LIVE){Object.assign(S,demoData(),{ready:true,checks:store.get('checks',[])});return render()}
   if(!store.get('token','')){S.signedOut=true;return render()}
   try{take(await call('load',{}))}
-  catch(e){if(e.auth){store.set('token','');store.set('data',null);S.signedOut=true;S.ready=false}else S.status='offline'}
+  catch(e){if(e.auth){store.set('token','');store.set('data',null);S.who='';store.set('who','');S.role='mgr';store.set('role','mgr');S.mgrOpen=false;S.signedOut=true;S.ready=false}else S.status='offline'}
   if(!$('dialog').open&&!['limit','note','newname'].includes(document.activeElement?.id))render();
 }
 onStatus=x=>{if(!x&&S.status==='updating')return;S.status=x||'';pill(S.status)};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.name){setWho(b.dataset.name)}else if(b.id==='addname'){setWho(b.parentElement.querySelector('#newname').value)}else if(b.id==='retry'){S.status='';render();load()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newname')setWho(e.target.value)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addname'){const v=b.parentElement.querySelector('#newname').value;if(v.trim())setRole('mgr',v)}else if(b.dataset.emp){setRole('emp',b.dataset.emp)}else if(b.dataset.mgr!==undefined){S.mgrOpen=!!b.dataset.mgr;b.closest('[data-choose]').innerHTML=chooser()}else if(b.id==='retry'){S.status='';render();load()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newname'&&e.target.value.trim())setRole('mgr',e.target.value)});
 addEventListener('online',flush);
 setInterval(()=>{if(LIVE&&S.ready&&!document.hidden&&!Object.keys(S.files).length&&!S.sending){flush();load()}},30000);
 if(LIVE){const d=store.get('data',null);if(d&&d.day===today_()&&store.get('token',''))take(d,true);render()} // show something at once, never a blank page

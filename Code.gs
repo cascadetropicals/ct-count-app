@@ -229,7 +229,7 @@ function pacific_(f) { return Utilities.formatDate(new Date(), 'America/Los_Ange
    Never replaces BEFORE while a count is open:
    - AFTER is in the sheet: keep both until the sheet clears them on Friday (differences, and the totals saved Monday 1:00).
    - The new ERP file already contains a finished count but AFTER was not uploaded yet: keep the BEFORE of that count.
-   Returns '' when BEFORE is fine, else why it was not loaded: 'old', 'count' or 'error'. */
+   Returns '' when BEFORE is fine, else why it was not loaded: 'old', 'count', 'today' (the file already has changes from today) or 'error'. */
 var COUNT_SIZE = 400; // items changed in one day; a count changes 600 to 1,200, a normal day about 100
 function morningBefore() { console.log('morningBefore: ' + (morningBefore_() || 'ok')); }
 // Quick look first, so a normal load does not open the big file or the sheet a second time.
@@ -254,6 +254,7 @@ function morningBefore_() {
       var file = autoRows_();
       var since = day || Utilities.formatDate(new Date(Date.now() - 6 * 864e5), 'America/Los_Angeles', 'yyyy-MM-dd'); // day unknown: BEFORE came from the sheet's own menu
       if (before && biggestDay_(file, since) >= COUNT_SIZE) why = 'count';
+      else if (hasToday_(file)) why = 'today';
       else {
         var res = importAuto_(file, info);
         if (!res.ok) throw new Error(res.error);
@@ -280,15 +281,18 @@ function autoRows_() {
   if (h >= Math.min(rows.length, 10)) throw new Error('The automatic ERP file looks different than usual. Please choose a file.');
   return {rows: rows, h: h};
 }
+// Same limit as the check in the BEFORE tab: changes from 6:00 on count day mean counting may have started.
+function hasToday_(file) {
+  var today = time_(pacific_('M/d/yyyy')), d = file.rows[file.h].indexOf('Amended At Date'), c = file.rows[file.h].indexOf('Amended At Time');
+  return file.rows.slice(file.h + 1).some(function (r) { return time_(r[d]) >= today && parseInt(r[c], 10) >= 6; });
+}
 function importAuto_(file, info) {
   info = info || autoInfo_();
   if (!info) throw new Error('The automatic ERP file cannot be opened. Please choose a file.');
   if (!info.fresh) throw new Error('The automatic ERP file is old (' + info.at + '). Please choose a file.');
   file = file || autoRows_();
   var rows = file.rows, h = file.h;
-  var today = time_(Utilities.formatDate(new Date(), 'America/Los_Angeles', 'M/d/yyyy')), d = rows[h].indexOf('Amended At Date'), c = rows[h].indexOf('Amended At Time');
-  // Same limit as the check in the BEFORE tab: changes from 6:00 on count day mean counting may have started.
-  if (rows.slice(h + 1).some(function (r) { return time_(r[d]) >= today && parseInt(r[c], 10) >= 6; })) throw new Error('The automatic ERP file already has changes from today. Please choose a file from before the count.');
+  if (hasToday_(file)) throw new Error('The automatic ERP file already has changes from today. Please choose a file from before the count.');
   var res = import_('before', rows);
   if (res.ok) { res.n = rows.length - h - 1; res.at = info.at; }
   return res;

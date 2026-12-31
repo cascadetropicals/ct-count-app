@@ -44,7 +44,14 @@ function readExport(rows,isAfter){
     map[code]={code,name:v('Sales Name'),size:v('Size'),form:v('Plant Form'),cat:v('Category'),loc:v('Location'),
       cost:+v('ALC30').replace(/[$,]/g,'')||0,qty:+v('Quantity on Hand').replace(/,/g,'')||0,date:v('Amended At Date'),by:v('Amended by'),locked:v('Locked Status')==='Yes'?1:0};
   }
-  return {map,rows:rows.slice(h),n:Object.keys(map).length,latest:Object.values(map).reduce((m,i)=>Math.max(m,day(i.date)),0)};
+  return {map,rows:rows.slice(h),n:Object.keys(map).length,latest:Object.values(map).reduce((m,i)=>Math.max(m,day(i.date)),0),newest:newestText(rows.slice(h+1),at('Amended At Date'),at('Amended At Time'))};
+}
+// Newest change in the file with its time (the ERP writes Pacific time): '12/30/2026 4:28 PM'
+function newestText(rows,d,t){
+  let best=0,text='';
+  for(const r of rows){const m=/^(\d+):(\d+)/.exec(t<0?'':String(r[t]??'').trim()),x=day(String(r[d]??'').trim());if(!x)continue;const v=x+(m?(+m[1]*60+ +m[2])*6e4:0);
+    if(v>best){best=v;const q=new Date(x);text=`${q.getMonth()+1}/${q.getDate()}/${q.getFullYear()}`+(m?` ${(+m[1]+11)%12+1}:${m[2]} ${+m[1]<12?'AM':'PM'}`:'')}}
+  return text;
 }
 function merge(b,a){
   return Object.values(a.map).map(i=>({...i,before:b.map[i.code]?.qty||0,after:i.qty}));

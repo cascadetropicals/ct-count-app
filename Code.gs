@@ -2,7 +2,7 @@
 var CC = {
   book: '1I1pqK8_aWjufItCzqGjQj6vF6vkMoQrMIR-BOjWwgcI',
   before: {tab: 'Inv(before counting)', header: 5},
-  after: {tab: 'Inv(after counting)', header: 3},
+  after: {tab: 'Inv(after counting)', header: 3, width: 23}, // B to X only: column Y (Locally Grown) is protected there and nothing reads it
   erp: {tab: 'ERP(ITEMS EXPORT)', header: 4},
   checks: 'App checks',
   importOn: true, // gives the same result as the sheet's own Inventory Import menu (checked 2026-12-26)
@@ -205,7 +205,8 @@ function import_(which, file) {
     var sheet = SpreadsheetApp.openById(CC.book).getSheetByName(cfg.tab), room = sheet.getMaxRows() - cfg.header + 1;
     if (rows.length > room) throw new Error('The file has more rows than the sheet tab');
     while (rows.length < room) rows.push(COLS.map(function () { return ''; })); // one write: new data and empty rest, never a half-empty tab
-    sheet.getRange(cfg.header, 2, room, COLS.length).setValues(rows);
+    var width = cfg.width || COLS.length;
+    sheet.getRange(cfg.header, 2, room, width).setValues(rows.map(function (r) { return r.slice(0, width); }));
     SpreadsheetApp.flush();
     if (which === 'before') PropertiesService.getScriptProperties().setProperty('BEFORE_DAY', pacific_('yyyy-MM-dd'));
     return {ok: true};

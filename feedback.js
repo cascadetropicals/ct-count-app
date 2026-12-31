@@ -40,7 +40,8 @@ function screenshot(target){
   shooter=shooter||new Promise((ok,no)=>document.head.append(mk('script',{src:'html2canvas.min.js?v=1.4.1',onload:ok,onerror:()=>{shooter=null;no(new Error('load'))}})));
   const make=async()=>{await shooter;if(target)target.setAttribute('data-fbpick','');
     const c=await html2canvas(document.body,{x:0,y:0,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,scale:Math.min(1.5,1400/Math.max(innerWidth,innerHeight)),logging:false,backgroundColor:'#f3f5f1',
-      ignoreElements:e=>e.hasAttribute('data-fbui')||e.tagName==='DIALOG'||e.tagName==='IFRAME',onclone:d=>{const e=d.querySelector('[data-fbpick]');if(e)e.style.boxShadow='inset 0 0 0 3px #d9730d';d.querySelectorAll('.logo').forEach(x=>{x.style.visibility='hidden'})}});
+      ignoreElements:e=>e.hasAttribute('data-fbui')||e.tagName==='DIALOG'||e.tagName==='IFRAME',onclone:d=>{const e=d.querySelector('[data-fbpick]');if(e)e.style.boxShadow='inset 0 0 0 3px #d9730d';d.querySelectorAll('.logo').forEach(x=>{x.style.visibility='hidden'});
+        d.querySelectorAll('details:not([open])>:not(summary)').forEach(x=>x.remove())}});
     return jpeg(c)};
   return Promise.race([make().catch(()=>null),new Promise(r=>setTimeout(r,8000,null))]).finally(()=>target&&target.removeAttribute('data-fbpick'));
 }

@@ -21,6 +21,7 @@ function doPost(e) {
     if (q.action === 'save') return out_(save_(q.ops, email));
     if (q.action === 'import') return out_(upload_(q.which, q.rows, q.ageMin));
     if (q.action === 'importAuto') { checkBefore_(); return out_(importAuto_()); }
+    if (q.action === 'feedback') return out_(feedback_(q, email));
     return out_({ok: false, error: 'unknown action'});
   } catch (err) { console.error(err.stack || err); return out_({ok: false, error: String(err.message || err)}); }
 }
@@ -175,7 +176,7 @@ function started_(ss) {
   return done;
 }
 function checkBefore_() {
-  if (started_(SpreadsheetApp.openById(CC.book))) throw new Error('Counting has started. The BEFORE inventory is locked.');
+  if (started_(SpreadsheetApp.openById(CC.book))) throw new Error('Counting has started. The inventory before counting is locked.');
 }
 function upload_(which, file, ageMin) {
   var h = file && file[0] && file[0].indexOf('Amended At Date') >= 0 ? 0 : -1;
@@ -184,14 +185,14 @@ function upload_(which, file, ageMin) {
     checkBefore_();
     var today = time_(pacific_('M/d/yyyy')), d = file[0].indexOf('Amended At Date'), t = file[0].indexOf('Amended At Time'), n = 0;
     file.forEach(function (r) { if (time_(r[d]) >= today && parseInt(r[t], 10) >= 7) n++; });
-    if (n >= 10) throw new Error('This file already has ' + n + ' counted items from today, so it is not a BEFORE inventory.');
+    if (n >= 10) throw new Error('This file already has ' + n + ' counted items from today, so it is not an inventory from before counting.');
   }
   if (which === 'after') {
     if (!(ageMin >= 0 && ageMin <= MAX_AGE)) throw new Error('This file is older than ' + MAX_AGE + ' minutes. Please download a new one from the ERP.');
     var ss = SpreadsheetApp.openById(CC.book), day = PropertiesService.getScriptProperties().getProperty('BEFORE_DAY'), max = newest_(file, 0);
-    if (!sheetHas_(ss, CC.before)) throw new Error('There is no BEFORE inventory yet.');
-    if (day) { var p = day.split('-'); if (max < new Date(+p[0], p[1] - 1, +p[2]).getTime()) throw new Error('Nothing in this file was changed since the BEFORE inventory. It is an old file.'); }
-    if (sheetHas_(ss, CC.after) && max < newest_(table_(ss, CC.after), 0)) throw new Error('The AFTER inventory in the sheet is newer than this file.');
+    if (!sheetHas_(ss, CC.before)) throw new Error('The inventory before counting is not uploaded yet.');
+    if (day) { var p = day.split('-'); if (max < new Date(+p[0], p[1] - 1, +p[2]).getTime()) throw new Error('Nothing in this file was changed since the inventory before counting. It is an old file.'); }
+    if (sheetHas_(ss, CC.after) && max < newest_(table_(ss, CC.after), 0)) throw new Error('The inventory after counting in the sheet is newer than this file.');
   }
   return import_(which, file);
 }
@@ -310,10 +311,41 @@ function prepare_(file, must) {
     return COLS.map(function (n) { var at = src.lastIndexOf(n), v = at < 0 || x[at] == null ? '' : String(x[at]); return /^[=+@]/.test(v) ? "'" + v : v; });
   }));
 }
+/* ---- feedback: one row in the central FEEDBACK tab of Tech Projects, pictures in the shared folder 'App feedback photos', one mail. Same columns and rules as the CT App. ---- */
+var FB = {app: 'Count Cycle', book: '1yAnIV-9kSs0bNdCszVfXqQInZZMVT9tjtexDld_p3Ek', tab: 'FEEDBACK', folder: '1f17hipCzoXABH-nZGObDUgttr0SkQlqu', mail: 'cttechsupportdev@gmail.com', perMonth: 300, photos: 3, photoChars: 1100000};
+function plain_(x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, n); }
+function feedback_(q, email) {
+  var kind = plain_(q.kind, 20), text = plain_(q.text, 500), where = plain_(q.where, 200), who = plain_(q.who, 30);
+  if (['Problem', 'Idea', 'Confusing'].indexOf(kind) < 0) return {ok: false, error: 'KIND'};
+  if (text.length < 3) return {ok: false, error: 'SHORT'};
+  var day = pacific_('yyyy-MM-dd'), round = day.slice(0, 7), by = who ? who + ' (' + email + ')' : email, note = '[' + kind + '] ' + text + (where ? '\nWhere: ' + where : '');
+  var cache = CacheService.getScriptCache(), key = 'fb' + Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, by + note));
+  if (cache.get(key)) return {ok: true}; // a second tap or a retry
+  var lock = LockService.getScriptLock(), links = [], lost = 0; lock.waitLock(20000);
+  try {
+    var s = SpreadsheetApp.openById(FB.book).getSheetByName(FB.tab), last = Math.max(s.getLastRow(), 4), n = 0;
+    if (last > 4) s.getRange(5, 2, last - 4, 4).getDisplayValues().forEach(function (r) { if (r[0] === FB.app && r[3] === round) n++; });
+    if (n >= FB.perMonth) return {ok: false, error: 'FULL'};
+    (q.photos || []).slice(0, FB.photos).forEach(function (p, i) {
+      try {
+        if (String(p).length > FB.photoChars) throw new Error('too big');
+        var b = Utilities.base64Decode(p);
+        if ((b[0] & 255) !== 255 || (b[1] & 255) !== 216) throw new Error('no JPEG');
+        links.push(DriveApp.getFolderById(FB.folder).createFile(Utilities.newBlob(b, 'image/jpeg', 'CountCycle_' + day + '_' + Utilities.getUuid().slice(0, 8) + '_' + (i + 1) + '.jpg')).getUrl());
+      } catch (err) { console.error(err); lost++; }
+    });
+    if (lost) note += '\n(' + lost + ' picture could not be saved)'; // the words are never lost because of a picture
+    s.getRange(last + 1, 1, 1, 19).setValues([[day, FB.app, plain_(q.version, 20), q.lang === 'es' ? 'es' : 'en', "'" + round, '', 'ease', '', '', 'helps', '', '', note, '', 'New', '', '', links.join('\n'), clean_(by)]]);
+    SpreadsheetApp.flush(); cache.put(key, '1', 120);
+  } finally { lock.releaseLock(); }
+  try { MailApp.sendEmail(FB.mail, '[' + FB.app + '] Feedback: [' + kind + '] ' + text.slice(0, 60).replace(/\n/g, ' '), 'Sent by: ' + by + '\nDate (Pacific): ' + day + '\nVersion: ' + plain_(q.version, 20) + '\n\n' + note + (links.length ? '\n\nPictures:\n' + links.join('\n') : '')); } catch (err) { console.error(err); }
+  return {ok: true};
+}
 /** Run in the editor: read-only check that everything opens, and how long it takes. */
 function selfTest() {
   var t = Date.now(), lap = function () { var x = ((Date.now() - t) / 1000).toFixed(1) + ' s'; t = Date.now(); return x; };
   var b = readBook_(), t1 = lap(), n = inactive_(b).length, t2 = lap(), ok = accessList_(), t3 = lap(), a = autoInfo_(), t4 = lap();
+  console.log('feedback tab ' + (SpreadsheetApp.openById(FB.book).getSheetByName(FB.tab) ? 'ok' : 'MISSING') + ', picture folder ' + DriveApp.getFolderById(FB.folder).getName() + ', mails left today ' + MailApp.getRemainingDailyQuota());
   console.log('sheet ' + t1 + ', inactive ' + n + ' ' + t2 + ', access list ' + (ok ? Object.keys(ok).length + ' people' : 'NOT readable') + ' ' + t3 + ', ERP file ' + (a ? a.at : 'NOT readable') + ' ' + t4 +
     ', before ' + Object.keys(byCode_(b.before)).length + ', after ' + Object.keys(byCode_(b.after)).length + ', checks ' + b.checks.length);
 }

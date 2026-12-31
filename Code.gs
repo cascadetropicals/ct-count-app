@@ -110,7 +110,9 @@ function load_() {
     if (!(b > 0 || a.qty > 0 || a.locked || today)) return; // nothing any audit could show
     items.push({code: c, name: a.name, size: a.size, form: a.form, cat: a.cat, loc: a.loc, cost: a.cost, before: b, after: a.qty, date: a.date, by: a.by, locked: a.locked});
   });
-  return {ok: true, items: items, countDate: countDate, inactive: inactive_(book), names: Object.keys(names).sort(), checks: checksOf_(book.checks), beforeRows: Object.keys(before).length, auto: hasA ? null : autoCached_(), morning: morning, importOn: CC.importOn};
+  return {ok: true, items: items, countDate: countDate, inactive: inactive_(book), names: Object.keys(names).sort(), checks: checksOf_(book.checks), beforeRows: Object.keys(before).length,
+    toCount: Object.keys(before).filter(function (c) { return before[c].qty > 0 && before[c].cat.toLowerCase() !== 'hardgoods'; }).length, // same rule as the list Not counted
+    auto: hasA ? null : autoCached_(), morning: morning, importOn: CC.importOn};
 }
 // Same rule as tab '#1 onhand+inactive': column AT = "Yes" and column W (Active) blank.
 function inactive_(book) {
